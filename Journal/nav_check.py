@@ -62,6 +62,8 @@ RUN = [
     (16, "vol16.html", "Dimensions Between the Integers"),
     (17, "vol17.html", "Duals and the Clock at the Fold"),
     (18, "vol18.html", "Two Laws, a Toy, and a Second Reader"),
+    (19, "vol19.html", "A Status on Every Claim, a Source Check, and a Gap"),
+    (20, "vol20.html", "A Norm the Step Does Not Keep, Another Lab\u2019s Claim, and What a Green Light Leaves Out"),
 ]
 HELD_BACK = []
 

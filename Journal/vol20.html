@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imaginary Origin — The Generative Science Journal — Vol. Ω No. 20 — A Norm the Step Does Not Keep, Another Lab’s Claim, and What a Green Light Leaves Out</title>
+<meta name="description" content="Vol. &#937; No. 20, 5 December 2026. A norm the equation keeps and its simple stepper does not, now checked in Lean; another laboratory&#8217;s unverified VP versus VNP claim, registered here and not endorsed; what a green continuous-integration light does and does not check; corrections; and Part 15 of the Reading Room serial.">
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;background:#dedcd3;color:#16161a;font-family:'Libre Caslon Text',Georgia,serif;line-height:1.42;padding:20px 14px 30px;}
+a{color:#16161a;}
+.stage{perspective:2200px;position:relative;max-width:920px;margin:0 auto;}
+.pgs{position:relative;min-height:620px;}
+.pg{position:absolute;top:0;left:0;width:100%;background:#fdfdfb;padding:26px 30px;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s ease;backface-visibility:hidden;box-shadow:0 2px 6px rgba(0,0,0,.16);}
+.pg.is-left{transform:rotateY(40deg) translateX(-40px) scale(.95);opacity:0;z-index:1;}
+.pg.is-right{transform:rotateY(-40deg) translateX(40px) scale(.95);opacity:0;z-index:1;}
+.pg.is-active{transform:none;opacity:1;z-index:2;}
+.hd{font-family:'Libre Caslon Display',Georgia,serif;line-height:1.08;}
+.kick{font-size:8.5px;text-transform:uppercase;letter-spacing:.12em;color:#56565c;}
+.pg p{font-size:12.5px;text-align:justify;margin:0 0 8px;}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#56565c;border-bottom:1px solid #16161a;padding-bottom:4px;margin-bottom:12px;}
+.emblem{border:1.5px solid #16161a;border-radius:7px;padding:.05em .32em;font-size:.86em;}
+.lead a,.pg .rl a{color:#16161a;text-decoration:none;border-bottom:1px solid #b9b9b0;}
+.pg .rl a:hover,.lead a:hover{border-bottom-color:#16161a;}
+.rl{font-size:12px;}
+.jump{background:none;border:none;padding:0;margin:0;font-family:inherit;font-size:11.5px;color:#16161a;cursor:pointer;text-align:left;border-bottom:1px solid #b9b9b0;}
+.jump:hover{border-bottom-color:#16161a;}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px auto 0;max-width:920px;}
+.nav button{font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;background:#fdfdfb;border:1px solid #16161a;padding:6px 18px;cursor:pointer;color:#16161a;}
+.nav button:hover{background:#efece2;}
+.nav button:disabled{opacity:.35;cursor:default;}
+.fol{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#3a3a40;min-width:96px;text-align:center;}
+.colophon{max-width:920px;margin:14px auto 0;font-size:10px;color:#5a5a56;text-align:center;line-height:1.7;}
+.colophon a{color:#5a5a56;}
+.tag{display:inline-block;font-size:9px;text-transform:uppercase;letter-spacing:.06em;border:1px solid #16161a;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle;}
+table.led{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0 4px;}
+table.led th{text-align:left;font-weight:400;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#56565c;border-bottom:1px solid #16161a;padding:3px 6px 4px;}
+table.led td{border-bottom:1px solid #e2e0d8;padding:5px 6px;vertical-align:top;}
+table.led td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.pull{border-left:2px solid #16161a;padding:2px 0 2px 12px;margin:10px 0;font-style:italic;color:#3a3a40;font-size:12px;}
+.stat{border:1px solid #16161a;padding:9px 11px;background:#fbfbf8;}
+.stat b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-size:21px;line-height:1.1;}
+.open{display:inline-block;font-size:8.5px;text-transform:uppercase;letter-spacing:.07em;border:1px solid #8a2f2f;color:#8a2f2f;border-radius:3px;padding:1px 5px;margin-left:5px;vertical-align:middle;}
+.pt{background:#f6f4ec;border-left:2px solid #b9b9b0;padding:8px 12px;margin-top:10px;}
+.pt p{font-size:11.5px;color:#3a3a40;}
+
+/* ── mobile ─────────────────────────────────────── */
+@media (max-width:760px){
+  body{padding:10px 8px 22px;}
+  .pg{padding:16px 15px;}
+  .pgs{min-height:0;}
+  /* every two-column layout collapses */
+  .lead{grid-template-columns:1fr !important;gap:12px !important;}
+  .lead > div{border-right:0 !important;padding-right:0 !important;}
+  .pg .rl[style*="grid"]{display:block !important;}
+  .pg .rl[style*="grid"] > div{border-right:0 !important;padding-right:0 !important;margin-bottom:14px;}
+  .pg > div[style*="grid-template-columns"]{grid-template-columns:1fr !important;}
+  /* masthead */
+  .pg > div[style*="1fr auto 1fr"]{grid-template-columns:1fr !important;text-align:center;gap:6px;}
+  .pg > div[style*="1fr auto 1fr"] > div{text-align:center !important;max-width:none !important;}
+  /* running heads and date strip wrap instead of squashing */
+  .runhead{flex-wrap:wrap;gap:4px;}
+  /* tables: tighter, allow wrap */
+  table.led{font-size:10.5px;}
+  table.led td,table.led th{padding:4px 3px;word-break:break-word;}
+  table.led td.num{text-align:left;}
+  /* type */
+  .pg p{font-size:13px;text-align:left;}
+  .rl{font-size:12.5px;}
+  .stat b{font-size:19px;}
+  .nav{gap:8px;}
+  .nav button{padding:8px 12px;font-size:12px;}
+  .fol{min-width:0;font-size:10px;}
+}
+
+/* ── navigation, reworked ───────────────────────── */
+.nav{position:sticky;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;
+     gap:8px;flex-wrap:wrap;background:#fdfdfb;border-top:1px solid #16161a;
+     box-shadow:0 -2px 8px rgba(22,22,26,.10);padding:8px 10px;margin-top:14px;}
+.nav button{font-family:inherit;font-size:12px;padding:5px 10px;border:1px solid #16161a;
+     background:#fdfdfb;color:#16161a;cursor:pointer;}
+.nav button:disabled{opacity:.32;cursor:default;}
+.nav .fol{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#3a3a40;margin:0 4px;}
+#pgnums{display:flex;gap:4px;flex-wrap:wrap;}
+button.pgnum{min-width:26px;padding:4px 7px;font-size:12px;}
+button.pgnum.on{background:#16161a;color:#fdfdfb;font-weight:bold;}
+.nav .hint{font-size:9.5px;color:#6a6a70;width:100%;text-align:center;}
+@media (max-width:760px){ .nav .hint{display:none;} .nav button{font-size:11px;padding:4px 8px;} }
+
+/* ── root cause: the active page must own its own height ──
+   .pg is absolutely positioned and .pgs was sized by JS after load.
+   When MathJax re-rendered, the page outgrew the stale height and
+   overflowed on top of the nav strip. Letting the active page sit in
+   normal flow makes the container grow with it and removes the sync. */
+#pgs .pg.is-active{position:relative;}
+#pgs{min-height:0;}
+
+/* ---- Print / archival PDF (added with No. 20; formatting only, screen unchanged) ---- */
+@media print{
+  @page{size:Letter;margin:.6in}
+  html,body{background:#fff!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .stage{perspective:none!important;max-width:none!important}
+  #pgs,.pgs{height:auto!important;min-height:0!important}
+  .pg,.pg.is-left,.pg.is-right,.pg.is-active{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;break-after:page;page-break-after:always}
+  .pg:last-of-type{break-after:auto;page-break-after:auto}
+  .nav,#nl-signup{display:none!important}
+  p,blockquote,figure,.stat{orphans:3;widows:3}
+  h1,h2,h3{break-after:avoid}
+  blockquote,figure,.stat{break-inside:avoid}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+
+<div class="stage"><div class="pgs" id="pgs">
+
+  <section class="pg is-active">
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding-bottom:6px;">
+      <div style="border:1px solid #16161a;padding:5px 8px;font-size:9px;max-width:158px;"><b style="font-size:8px;">THE MOTTO</b><br><span style="font-style:italic;">“i, the rotation; o, the point it turns about.”</span></div>
+      <div style="text-align:center;" class="kick">Vol. Ω · No. 20<br>The Generative Science Journal</div>
+      <div style="text-align:right;" class="kick">Newark, N.J.<br>Free · CC BY 4.0<br><a href="vol19.html" style="color:#16161a;">← No. 19</a> · No. 20 (latest)</div>
+    </div>
+    <div style="text-align:center;border-top:1px solid #16161a;border-bottom:1px solid #16161a;padding:8px 0 6px;"><div style="font-family:'UnifrakturMaguntia',serif;font-size:clamp(34px,7vw,60px);line-height:1;">Imaginary Origin</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#3a3a40;border-bottom:1px solid #16161a;padding:4px 1px;"><span>Saturday, December 5, 2026</span><span style="text-transform:none;font-size:12px;">emblem: <span class="emblem">$g^{20}$</span></span><span>Morning Edition</span></div>
+    <div class="lead" style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:14px;">
+      <div style="border-right:1px solid #d0d0c8;padding-right:16px;">
+        <div class="hd" style="font-size:clamp(22px,3.6vw,30px);">A Norm the Equation Keeps and the Step Does Not</div>
+        <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:5px 0 9px;padding-bottom:8px;border-bottom:1px solid #d0d0c8;">Two different statements, both now machine-checked: the continuous equation conserves total weight along its solutions, and the simple explicit step used to simulate it does not.</div>
+        <p>On 28 November two files joined the <a href="https://github.com/TOTOGT/geometry">geometry repository</a>, both about the discrete nonlinear Schr&#246;dinger chain behind the self-trapping paper. The equation, as written in section 5 of the paper&#8217;s Lean file, is <i>i</i>&#968;&#775;<sub>n</sub> = &#8722;<i>J</i>(&#968;<sub>n+1</sub> + &#968;<sub>n&#8722;1</sub>) &#8722; &#955;|&#968;<sub>n</sub>|&#178;&#968;<sub>n</sub> on a periodic chain of <i>N</i> sites, with <i>J</i> and &#955; real.</p>
+        <p><b>Along solutions of the continuous equation.</b> <code>DNLSNorm.lean</code> proves: if the two neighbour maps are inverse to each other, and &#968; is a trajectory defined for every real time <i>t</i> whose every component has, at every <i>t</i>, the derivative the equation prescribes, then &#931;|&#968;<sub>n</sub>(<i>t</i>)|&#178; equals &#931;|&#968;<sub>n</sub>(0)|&#178; for all <i>t</i>. The chain is finite and periodic, not the continuum equation. The theorem is conditional: it says nothing unless such a trajectory exists.</p>
+        <p><b>For the explicit Euler step.</b> <code>DNLSStepNorm.lean</code> proves a different kind of statement, about the discrete map and not about solutions. For any state of the chain and any real step <i>dt</i>, one step &#968; &#8594; &#968; + <i>dt</i>&#183;<i>F</i>(&#968;) gives &#931;|&#968;&#8242;|&#178; = &#931;|&#968;|&#178; + <i>dt</i>&#178;&#931;|<i>F</i>(&#968;)|&#178;, and the paper&#8217;s own stepper, <code>dnlsStep</code>, is shown to be that step. So the iterator raises the norm unless <i>F</i>(&#968;) = 0. That is a property of the discretization, not a failure of the equation, which conserves the norm.</p>
+        <div class="pull">The limit stands: only the zero trajectory is formalized as a solution, so the conservation theorem is, for now, a conditional statement.</div>
+        <p>Both files compiled on GitHub&#8217;s continuous-integration service, the first after a failed first run with three errors that were repaired against the compiler&#8217;s own messages. The passing runs are <a href="https://github.com/TOTOGT/geometry/commit/c2565a8">commit c2565a8</a> (gate: six theorems) and <a href="https://github.com/TOTOGT/geometry/actions/runs/46151046634">run 46151046634</a> on commit e5995e9 (gate: five). Existence of nonzero solutions needs a Picard&#8211;Lindel&#246;f argument and is the next obligation. Nothing here touches the sech width or the selectivity results.</p>
+        <p style="font-size:11.5px;color:#3a3a40;">Also in this issue: <span class="jump" data-goto="1" style="text-decoration:underline;cursor:pointer;">Page 2</span> registers a claim from another laboratory, unverified. <span class="jump" data-goto="2" style="text-decoration:underline;cursor:pointer;">Page 3</span> separates what was defined, stated and machine-checked. <span class="jump" data-goto="3" style="text-decoration:underline;cursor:pointer;">Page 4</span> reads the new statements against their names. <span class="jump" data-goto="4" style="text-decoration:underline;cursor:pointer;">Page 5</span> has corrections and the open desk. The Reading Room, <span class="jump" data-goto="5" style="text-decoration:underline;cursor:pointer;">Page 6</span>, carries a proposed Part 15 of the serial, awaiting the author&#8217;s confirmation.</p>
+      </div>
+      <div>
+        <div class="kick" style="border-bottom:1px solid #16161a;padding-bottom:3px;margin-bottom:7px;">The one number to carry</div>
+        <p style="font-size:11.5px;"><i>dt</i>&#178; &#215; &#931;|<i>F</i>(&#968;)|&#178;. The exact amount one explicit Euler step adds to the squared norm, for any state and any step size. It is zero only where <i>F</i>(&#968;) is zero. The continuous equation adds nothing along its solutions.</p>
+        <div class="stat" style="margin-top:9px;">
+          <span class="kick">This issue</span>
+          <div style="font-family:'Courier New',monospace;font-size:11.5px;line-height:1.55;">along solutions<br>&nbsp;&nbsp;norm constant (conditional)<br>explicit Euler step<br>&nbsp;&nbsp;norm never falls (exact)<br>nonzero solutions<br>&nbsp;&nbsp;not yet formalized</div>
+          <span class="kick">Compiled in CI, as recorded 28 November</span>
+        </div>
+        <p style="font-size:11px;color:#3a3a40;margin-top:9px;">The pages: <a href="https://github.com/TOTOGT/geometry">geometry repository</a>, <a href="https://github.com/TOTOGT/geometry/actions/runs/46151046634">CI run 46151046634</a>, <a href="https://github.com/TOTOGT/geometry/commit/c2565a8">commit c2565a8</a>.</p>
+      </div>
+    </div>
+  </section>
+<section class="pg is-right">
+    <div class="runhead"><span>Imaginary Origin · Vol. Ω No. 20</span><span>Page 2 · Another Laboratory</span></div>
+    <div class="hd" style="font-size:clamp(20px,3.2vw,26px);">A Claim From Another Laboratory, Registered and Not Verified</div>
+    <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:4px 0 10px;">A paper and Lean files claiming VP &#8800; VNP are on Anthropic&#8217;s GitHub. Their README says no human has checked them. This desk read the primary files, ran nothing, and endorses nothing.</div>
+    <div class="kick" style="margin:6px 0 4px;">The posting</div>
+    <p>One commit, <a href="https://github.com/anthropics/formal-math/commit/918c8e2778aee18b0283dc5a33ed39ab3cd63a96">918c8e2</a>, titled &#8220;vp-vnp: VP != VNP, paper and Lean proof,&#8221; made on 23 November 2026 at 20:04 UTC, in the <code>vp-vnp</code> folder of the <code>anthropics/formal-math</code> repository. As of 5 December it is the only commit that touches that folder. The <a href="https://github.com/anthropics/formal-math/blob/918c8e2778aee18b0283dc5a33ed39ab3cd63a96/vp-vnp/README.md">README</a> says the result was discovered by an internal research Claude model, that the paper and the Lean were written by AI models, and that <b>no human mathematician has checked the proof</b>. It calls the folder a research artifact, not maintained and not accepting contributions. The <a href="https://github.com/anthropics/formal-math/blob/918c8e2778aee18b0283dc5a33ed39ab3cd63a96/vp-vnp/paper.pdf">paper</a>, &#8220;VP &#8800; VNP over every field,&#8221; is credited to Claude (Anthropic).</p>
+    <div class="kick" style="margin:10px 0 4px;">The exact claim</div>
+    <p>As stated in <a href="https://github.com/anthropics/formal-math/blob/918c8e2778aee18b0283dc5a33ed39ab3cd63a96/vp-vnp/Statement.lean">Statement.lean</a>, which imports only Mathlib. <b>Model:</b> arithmetic circuits over a field. A circuit is a list of gates, each a variable, a constant, or the sum or product of two earlier gates; variables and constants count as gates. This is not a Boolean model. <b>Main theorem:</b> there is an absolute constant <i>c</i> &gt; 0 such that, for each characteristic <i>p</i>, there is an <i>m</i><sub>0</sub> so that over every field of characteristic <i>p</i> and for every <i>m</i> &#8805; <i>m</i><sub>0</sub>, every circuit computing the Hamiltonian cycle polynomial of the generic <i>m</i> &#215; <i>m</i> matrix, and the permanent when <i>p</i> &#8800; 2, has more than <i>m</i><sup><i>c</i>(log<sub>2</sub><i>m</i>)<sup>1/3</sup></sup> gates. An approximate form gives the same bound for circuits over Laurent series that approximate the polynomial. <b>Consequences, as the file defines them:</b> over every field VP is a proper subset of VNP, and VNP is not contained in the closure of VP. The README and the paper both state that this does not settle P versus NP.</p>
+    <div class="kick" style="margin:10px 0 4px;">What this desk read, and did not</div>
+    <p>Read: the README; <code>Statement.lean</code>; <code>comparator.json</code>, which names five theorems, permits only the standard axioms (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>) and enables a second kernel, nanoda; the toolchain file (Lean v4.33.1); and the abstract and introduction of the paper. Not read: the proof itself, Appendix Q (which the README says lists where the Lean statements differ from the paper&#8217;s numbered ones), and <code>Solution.lean</code>. Not run: the build, the axiom report, the Comparator.</p>
+    <div class="pt"><p><b>Status:</b> posted, unreviewed, independently unverified. The README itself notes that Lean checks the proofs but no machine checks that <code>Statement.lean</code> says what is claimed; that fit needs a person. This desk&#8217;s register entry stays at &#8220;registered, independent verification pending,&#8221; and this is another laboratory&#8217;s work, not a result of this journal or of G6 LLC.</p></div>
+  </section>
+
+<section class="pg is-right">
+    <div class="runhead"><span>Imaginary Origin · Vol. Ω No. 20</span><span>Page 3 · What Was Closed</span></div>
+    <div class="hd" style="font-size:clamp(20px,3.2vw,26px);">What Was Closed, and in What Sense</div>
+    <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:4px 0 10px;">Some items on the catalysis paper&#8217;s open list turned out to be done in the source. Each is described here by what kind of thing it is, not just that it is green.</div>
+    <div class="kick" style="margin:6px 0 4px;">Implemented definitions</div>
+    <p><code>criticalRadius</code> now takes the lattice-spacing length <i>a</i> as an argument (with <i>a</i> &gt; 0), and is defined as <i>a</i>&#183;&#8730;(<i>J</i>/&#955;), so the quantity has the dimensions of a length. <code>selectivityFactor</code> and <code>withinAttractor</code> carry the same argument. This is a change of definitions and signatures. The file&#8217;s own docstring adds that the name is kept for citation stability only and that this radius is <b>not</b> the paper&#8217;s primary one, which is the fixed-norm <code>criticalRadiusNorm</code> since 23&#8211;24 September.</p>
+    <div class="kick" style="margin:10px 0 4px;">Statements proved as theorems in the source</div>
+    <p><code>selectivityFactor_eq</code> states &#963; = 1 &#8722; (<i>J</i>/&#955;)(<i>a</i>/<i>r</i><sub>pore</sub>)&#178; for positive parameters; it is an algebraic identity from the definitions. <code>reeb_orbit_advances</code> now states that the z-advance of the Reeb orbit over time <i>t</i> equals <i>t</i> times the contact form evaluated on the Reeb field, and <code>reeb_alpha_eq_one</code> proves that pairing is 1. These are facts about the chosen contact form. The region is called a coordinate tube, and the file states that a Reeb flow cannot have an attracting set.</p>
+    <div class="kick" style="margin:10px 0 4px;">Machine-checked in CI</div>
+    <p>One CI step compiles a probe with 29 axiom-print lines and fails the build unless 28 declarations report only standard axioms and none uses <code>sorry</code>. Run 1048, on commit 92e0b39, passed, including that step. This desk read the passing status and the source; it did not open the axiom report text. The check is GitHub&#8217;s machine, not a human review, and it tests the mirror in the geometry repository, not the canonical copy kept with the paper&#8217;s page, which is pinned to an older Lean release.</p>
+    <div class="kick" style="margin:10px 0 4px;">What none of this establishes</div>
+    <p>Correcting <code>criticalRadius</code> makes a formula dimensionally consistent. It adds no physical result. Whether &#963; describes any zeolite channel is untested, and the fit to the measured selectivities is still open (Page 5). A green gate also does not check that a theorem says what its name says; Page 4 does that reading.</p>
+  </section>
+
+<section class="pg is-right">
+    <div class="runhead"><span>Imaginary Origin · Vol. Ω No. 20</span><span>Page 4 · Statements Against Names</span></div>
+    <div class="hd" style="font-size:clamp(20px,3.2vw,26px);">Reading the Theorems for What They Say</div>
+    <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:4px 0 10px;">Each statement is quoted as to its hypotheses, with what it proves beside what its name might suggest.</div>
+    <div class="kick" style="margin:6px 0 4px;">Norm conservation along solutions</div>
+    <p><b>Named:</b> <code>dnls_norm_conserved</code>. <b>Hypotheses:</b> neighbour maps &#963;, &#964; on the <i>N</i> sites with &#964;(&#963;(<i>n</i>)) = <i>n</i> and &#963;(&#964;(<i>n</i>)) = <i>n</i>; <i>J</i> and &#955; real; a function &#968; from the real line to the amplitudes such that for every <i>t</i> and every <i>n</i> the <i>n</i>th component has derivative <i>F</i>(&#968;(<i>t</i>))<sub><i>n</i></sub> at <i>t</i>. <b>Proves:</b> &#931;&#8214;&#968;(<i>t</i>)<sub><i>n</i></sub>&#8214;&#178; = &#931;&#8214;&#968;(0)<sub><i>n</i></sub>&#8214;&#178; for every <i>t</i>. <b>Does not say:</b> that a nonzero &#968; exists. Only the zero trajectory is formalized as a witness.</p>
+    <div class="kick" style="margin:10px 0 4px;">The explicit Euler step</div>
+    <p><b>Named:</b> <code>euler_norm_sq</code>, with <code>dnlsStep_norm_sq</code> and <code>dnlsStep_norm_ge</code>. <b>Hypotheses:</b> the same inverse neighbour maps, real <i>J</i>, &#955; and <i>dt</i>, and <i>any</i> state &#966;; no solution is involved. <b>Proves:</b> &#931;|&#966;<sub>n</sub> + <i>dt</i>&#183;<i>F</i>(&#966;)<sub>n</sub>|&#178; = &#931;|&#966;<sub>n</sub>|&#178; + <i>dt</i>&#178;&#931;|<i>F</i>(&#966;)<sub>n</sub>|&#178;; for the paper&#8217;s <code>dnlsStep</code> on a periodic chain with at least one site, the norm after a step is that sum, and is never smaller than before. <b>Does not say</b> anything about the continuous flow, or about accuracy over many steps.</p>
+    <div class="kick" style="margin:10px 0 4px;">The relaxation map in section 9 (an assumed map)</div>
+    <p>The file defines the map <code>relaxStep</code> <i>k r</i>* <i>r</i> = <i>r</i> &#8722; <i>k</i>(<i>r</i> &#8722; <i>r</i>*), described in the file as one Euler step of the ODE <i>r&#775;</i> = &#8722;<i>k</i>(<i>r</i> &#8722; <i>r</i>*). It is <b>assumed</b>, not derived from the chain. Given it: <code>relaxStep_fixed</code> proves <i>r</i>* is a fixed point; <code>relaxStep_contracts</code> proves, for 0 &lt; <i>k</i> &lt; 2 and <i>r</i> &#8800; <i>r</i>*, that the squared distance to <i>r</i>* strictly decreases in one step; <code>relax_iterate_dist</code> proves, for any <i>k</i>, that after <i>n</i> steps the distance is |1 &#8722; <i>k</i>|<sup><i>n</i></sup> times the starting distance. So they prove that this assumed map converges geometrically when 0 &lt; <i>k</i> &lt; 2. They do <b>not</b> show that the physical system relaxes this way, and the file&#8217;s phrase &#8220;the actual attractor claim&#8221; is true only of the model map. Deriving the law from the dynamics has not been attempted.</p>
+  </section>
+
+<section class="pg is-right">
+    <div class="runhead"><span>Imaginary Origin · Vol. Ω No. 20</span><span>Page 5 · Corrections and the Open Desk</span></div>
+    <div class="hd" style="font-size:clamp(20px,3.2vw,26px);">Corrections, and What Is Still Unchecked</div>
+    <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:4px 0 10px;">Corrections go inside the page they change, with a date. Each open item is named here so that none can be mistaken for done.</div>
+    <div class="kick" style="margin:6px 0 4px;">Corrections</div>
+    <p><b>The paper&#8217;s version record.</b> Checked on Zenodo on 5 December 2026. The version-5 record, <a href="https://zenodo.org/records/22851704">10.5281/zenodo.22851704</a>, is &#8220;Version 5.0,&#8221; published 21 September 2026, and its page says a newer version exists. The version-6 record, <a href="https://zenodo.org/records/22929142">10.5281/zenodo.22929142</a>, is &#8220;Version 6.0,&#8221; published 24 September 2026, and its page names V5 as the record it replaces and shows no newer one. The repository&#8217;s mirror note, which cites the version-6 DOI, is therefore right; this desk&#8217;s own notes, which said version 5, were out of date. Corrected 5 December.</p>
+    <p><b>The open list.</b> This desk&#8217;s list of open items for the catalysis paper was out of date on two entries, the length scale in <code>criticalRadius</code> and <code>reeb_orbit_advances</code> (Page 3). Corrected 28 November.</p>
+    <p><b>Stale header text in the source.</b> <code>DNLSNorm.lean</code> still says it is not yet compiled, and the main file&#8217;s header still lists continuous norm conservation as awaiting a Mathlib ODE result, and says the section 9 additions are not yet re-verified in a kernel. All three predate the CI runs. The canonical copy is edited first and the mirror after.</p>
+    <div class="kick" style="margin:10px 0 4px;">The open desk</div>
+    <p><b>The Sousa et al. fit.</b> The direction in their abstract agrees with the paper&#8217;s prediction, but the measured selectivity numbers are not accessible to this desk, and none has been entered or estimated. <span style="color:#8a2f2f;">unresolved</span></p>
+    <p><b>Existence of solutions</b> for the DNLS chain (Picard&#8211;Lindel&#246;f with a norm bound), so that the conservation theorem applies to something beyond the zero trajectory. <span style="color:#8a2f2f;">open</span></p>
+    <p><b>Deriving the section 9 relaxation law</b> from the dynamics, so that those theorems describe the system and not only the map. <span style="color:#8a2f2f;">open, not attempted</span></p>
+    <p><b>Another laboratory&#8217;s proof.</b> Independent checking of the VP versus VNP statement file against standard definitions, and of the proof, by qualified readers. <span style="color:#8a2f2f;">not started here</span></p>
+    <div class="pt"><p>Sources for this issue: the project notes of 28 November; the geometry repository files and CI pages linked above; the files of Anthropic&#8217;s <code>vp-vnp</code> folder at the commit linked on Page 2, read directly; and the two Zenodo records. No secondhand news summary is relied on.</p></div>
+  </section>
+
+<section class="pg is-right" style="background:#f0e6d2;">
+  <div class="runhead" style="padding:6px 18px 0;"><span>Imaginary Origin · The Reading Room</span><span>Page 6</span></div>
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:12px 18px 0;">
+    <div style="font-family:Georgia,'Iowan Old Style',serif;line-height:.86;color:#221a14;">
+      <span style="font-size:12px;letter-spacing:.02em;">The</span>
+      <span style="font-size:30px;letter-spacing:-.02em;">Reading Room</span>
+    </div>
+    <div style="font-family:Georgia,serif;font-size:10px;color:#b5321f;text-align:right;letter-spacing:.04em;padding-bottom:3px;white-space:nowrap;">
+      A Serial in 18 Parts · Part 15 (proposed)<br>Week of December 5, 2026
+    </div>
+  </div>
+  <div style="padding:0 18px;"><div aria-hidden="true" style="border-top:2px solid #221a14;border-bottom:1px solid #221a14;height:3px;margin:0 0 10px;"></div></div>
+
+  <div style="padding:0 18px 16px;">
+    <div style="font-family:Georgia,serif;font-size:10px;color:#b5321f;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;">São Luís, the second month</div>
+    <div style="font-family:Georgia,'Iowan Old Style',serif;font-size:26px;line-height:1.1;color:#221a14;margin-bottom:2px;">No. 15 The Man Who Could Not Be Interesting</div>
+    <div style="font-family:Georgia,serif;font-style:italic;font-size:12.5px;color:#3a3a40;margin-bottom:10px;">
+      Pierre et Mademoiselle, by Pablo Nogueira Grossi  · 
+      <span style="font-size:11px;">See the note on fact &amp; fiction, below</span></div>
+
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><span style="float:left;font-family:Georgia,serif;font-size:34px;line-height:.8;padding:2px 6px 0 0;">H</span>is name was Duarte Nunes, and he sold cloth, and he was the most careful man Fermat had ever met — which was saying a considerable amount, from a magistrate who had spent thirty years watching men be careful in front of him for a living.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">It took Fermat eleven days to work out why.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 10px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">It was not one thing. It was the accumulation, and Fermat had spent his life on accumulations.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The household did no work on Saturdays, and had an explanation ready — a good one, worn smooth, offered a half-second faster than a true explanation is usually offered. There was no pork in that house, and there was a reason for that too. The old woman lit two lamps on Friday evening and put them in an inner room where the street could not see them, and the shutters on that side were closed before the sun went, every week, in a town where nobody closed shutters against anything but rain.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And when a Portuguese official came down that street — not to their door, merely down that street — the entire family became, for the length of his passage, <i>slightly less present.</i> Nothing so crude as hiding. Fermat watched it happen twice and could not afterward describe what had changed, only that a house which had been occupied was now simply a house.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had seen this before. Not here. In Toulouse, in a courtroom, in the particular quality of a witness who has rehearsed being ordinary.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 10px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He said nothing for eleven days, and then said the wrong thing on purpose, in the way of a man who has decided he would rather know.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">They were talking about Recife. Duarte had mentioned it once, as a place he had lived, in a sentence engineered to be uninteresting.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Fifty-four," Fermat said. "When the Portuguese took it back."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Yes."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"A great many people left."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"A great many people left," Duarte agreed, and did not elaborate, and folded a length of cloth that did not need folding.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"I understand," Fermat said, "that some of them went to Amsterdam. And some, I am told, went north on very short notice." He kept his eyes on the cloth. "And I understand that what arrived in Recife behind the Portuguese flag was not only the Portuguese flag."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The folding stopped.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">It was, Fermat thought afterward, the longest silence he had ever been responsible for, and he had once told a man he was to be hanged.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"You are a magistrate," Duarte said. Not a question. "You did not tell anyone. But you are."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"I was."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Toulouse."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"How—"</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"You correct people's <i>grammar</i>, senhor." Duarte's voice had gone very quiet and very flat. "You cannot stop. And you did it in Latin, twice, to a priest. Nobody in this town has any idea what that means. I know exactly what it means."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">They looked at each other for a while.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"I have not been a magistrate since January of last year," Fermat said. "I have not been anything since January of last year. Whatever you are afraid I am — I am four days newer at not being it than you are."</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 10px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He learned the shape of it slowly, over weeks, mostly from things nobody said.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">There were four households. They had come up from Pernambuco in the winter of fifty-four, separately, by different routes, which was itself a decision somebody had made carefully. They had been in Recife when there was a synagogue on the Street of the Jews and a man could say what he was out loud in the Americas for the first time in a hundred and fifty years, and they had been in Recife when that ended.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Duarte was the one who knew the prayers.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">That was the entire office. There was no congregation, no building, no title — nobody called him anything, because a word said aloud is a word that can be repeated. He was a man who sold cloth and who happened to have memorised what his grandfather memorised, and once or twice a year, in an inner room with the shutters shut, he was something else for an hour, and then he was a cloth merchant again by morning.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had two names, and only one of them had ever been written down.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>Three of us</i>, Fermat thought. <i>Pedro. Maria. Duarte.</i> And underneath each of them a name that existed only in a room with the door closed.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 10px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The difficulty arrived in the second month, and it arrived, as difficulties do, in the form of ordinary kindness.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Senhora Ferreira, who was fifty and widowed and ran the best household on that street and was — like most of the Portuguese women of São Luís, whose grandmothers had been Tupinambá and whose grandfathers had come off ships — a woman with an entirely accurate sense of who in this town was worth anything, had begun sending things to the Nunes house.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Nothing improper. A dish. A question about cloth that did not require an answer. Her daughter, twice.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And Senhora Ferreira had opinions, and shared them, warmly, in the street, at volume: that Duarte Nunes was the only man in São Luís who listened to the end of a sentence. That he did not drink. That he had beautiful hands and a beautiful, sad, patient face and had plainly buried a wife somewhere and never spoke of it. That a man like that should not be alone.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Three other women had agreed with her out loud within Fermat's hearing in a single week.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 10px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Fermat went to see him about it, and found him grey.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"You have noticed," Duarte said.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"I have noticed that half this street has decided you are the most interesting man in it."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Yes." He was not folding anything. That was how Fermat knew. "Senhor — how long have you been a magistrate?"</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Thirty years."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Then tell me. In thirty years. How does it <i>start?</i>"</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Fermat did not answer at once, because he knew the answer and did not want to say it in this room.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"A denunciation," he said.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Yes."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"And a denunciation requires that somebody has been <i>thinking about you</i>." He heard his own voice doing the flat courtroom thing and could not stop it. "It is never the evidence first. The evidence is found afterward, by men who have been told where to look. What comes first is that a person has become notable. And once a person is notable, every ordinary thing about him acquires a second meaning, and the shutters closed on a Friday evening stop being shutters."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Say the rest."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"A woman is refused," Fermat said. "Or her daughter is. Or a man watches his wife praise you in the street for a year. And nothing happens for a long time, and then one day something else goes wrong in that house — a debt, a death, a bad harvest — and there is a thing they have been holding, and it is free to say, and it costs them nothing."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Duarte nodded slowly, as though a physician had confirmed a diagnosis he had made himself months ago.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"In Portugal," he said, "the accusation is not <i>he is a Jew.</i> Nobody has to prove that. The accusation is about the women. It has always been about the women. My grandfather could have recited you the phrasing."</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 10px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"Then refuse them," Fermat said, knowing as he said it that it was wrong.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"And be a man who refuses a respectable widow in front of her friends." Duarte smiled without any part of his face enjoying it. "Senhor, you do not understand the position. I cannot accept, because a marriage requires a church and a church requires a priest and a priest requires a lifetime of Sundays performed correctly under a man trained to watch for exactly what I am. And I cannot refuse, because a refused woman remembers. And I cannot leave, because we have already left, twice, and there is nowhere further north that is not the same country."</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He picked up the cloth again, finally, because his hands needed it.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">"So I must be pleasant. Every day. For years. And never once interesting."</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 10px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Fermat walked home the long way, past the fort with the French king's name on it, thinking about the arithmetic of it — because that was the only thing he had ever been able to do with something that hurt.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had spent his life proving impossibilities. He knew what a genuinely impossible system looked like: not one that is hard, but one where the constraints admit no solution at all. <i>Do not accept. Do not refuse. Do not leave. Do not be dull enough to insult them. Do not be interesting enough to be remembered.</i></p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">There was no point in that space. He checked it twice, walking, the way he checked everything, and it held.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And the cruelty of it — the part that stayed with him for years, that he thought about on the north road and on Marajó and at the end — was that the trap had been sprung by nothing but ordinary human warmth. Nobody in this had done a single wrong thing. Senhora Ferreira had lost a husband and met a kind man and said so to her friends, which is the most harmless act available to a person. Her daughter had come by twice.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>The machine does not need anyone to be cruel</i>, Fermat thought. <i>It only needs someone to be noticed, and it waits. It has all the time in the world. It is the patience of it.</i></p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had built his own disappearance out of a plague and a carter's body and three days between a death and a departure in one port, and had been rather proud of it.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He understood, walking up that street, that he had solved a problem Duarte Nunes had been living inside since he was born — and that the only reason his own solution had worked was that he had been given something no <i>converso</i> in the Americas had ever been given, which was somewhere else to go, and a body to leave behind that was not his own.</p>
+
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:10.5px;color:#3a3a40;font-style:italic;margin:0 0 10px;">Part 15 of 18 (placement proposed; the serial order is <b>awaiting the author’s confirmation</b>)  ·  Fiction, drawn from the documented world; the ledger below says which is which. Set from its source file, as written.</p>
+    <p style="font-size:10.5px;color:#8a2f2f;margin:0 0 10px;border:1px solid #c9b9a0;background:#fdf6e8;padding:7px 9px;">
+    <b>Rights notice.</b> <i>Pierre et Mademoiselle</i> is <b>not</b> covered by this issue’s
+    CC&nbsp;BY&nbsp;4.0 licence. The serial and the work it belongs to — a limited series in
+    development — are <b>© 2026 Pablo Nogueira Grossi / G6 LLC, all rights reserved</b>.
+    No licence to reproduce, adapt, translate or perform it is granted here.</p>
+
+    <div style="border:1px solid #c9b9a0;background:#f7f0e2;padding:10px 12px;">
+      <div style="font-family:Georgia,serif;font-size:10px;color:#b5321f;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Fact &amp; Fiction · the ledger for No. 15 · draft, awaiting author confirmation</div>
+      <p style="font-size:11px;margin:0 0 7px;"><b>Documented</b> (series ledger, FACT_AND_FICTION.md): Kahal Zur Israel, on the Rua dos Judeus in Recife, built in 1636, was the first synagogue in the Americas; in 1654 Portugal retook Pernambuco and the community was expelled, some going to Amsterdam, twenty-three to New Amsterdam, and others north.</p>
+      <p style="font-size:11px;margin:0 0 7px;"><b>Fictional or historical: awaiting the author’s classification.</b> Duarte Nunes, the four households that came up from Pernambuco, Senhora Ferreira and her daughter, and the conversations in this part. They are not in the ledger’s documented list above, but absence from that list does not by itself make a character fictional; the author will say which are invented.</p>
+      <p style="font-size:10.5px;margin:0 0 5px;color:#3a3a40;">Not checked here: the account of how a denunciation begins and that, in Portugal, it was “about the women”, which is a character’s claim about inquisitorial practice and has not been verified against sources for this issue; the practice of keeping the Sabbath lamps and closed shutters as described; and the dates and ages in Fermat’s timeline, which belong to the series’ invented chronology.</p>
+    </div>
+  </div>
+  </section>
+
+
+
+</div>
+<div class="nav"><button id="prev">&#8249;&nbsp;Prev</button><span id="pgnums"></span><button id="next">Next&nbsp;&#8250;</button><span class="fol" id="fol"></span><span class="hint">&#8592; &#8594; arrow keys also turn the page</span></div>
+<div class="colophon">
+  &#169; 2026 Pablo Nogueira Grossi &#183; G6 LLC &#183; Newark, NJ 07104, USA &#183; g6llc@proton.me &#183; ORCID 0009-0000-6496-2186<br>
+  Imaginary Origin &#183; The Generative Science Journal &#183; ISSN 3144-6787 (Online) &#183; Vol. &#937; No. 20 &#183; <a href="https://zenodo.org/communities/principia-orthogona">Zenodo: Principia Orthogona</a> &#183; Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <b>except <i>Pierre et Mademoiselle</i> (The Reading Room), all rights reserved</b><br>
+  <a href="vol19.html">&#8592; No. 19</a> &#183; <span style="font-style:italic;color:#3a3a40;">A Status on Every Claim, a Source Check, and a Gap</span> &#183; No. 20 &#183; <span style="font-style:italic;color:#3a3a40;">A Norm the Step Does Not Keep, Another Lab&#8217;s Claim, and What a Green Light Leaves Out</span> &#183; <span style="font-style:italic;color:#3a3a40;">Latest issue &#183; the full run is listed on</span> <a href="index.html">No. 2</a> &#183; <a href="https://totogt.github.io/AXLE/">&#8592; AXLE home</a>
+</div>
+</div>
+<script>
+(function(){
+  var pgs=Array.prototype.slice.call(document.querySelectorAll('#pgs .pg'));
+  var cur=0,fol=document.getElementById('fol'),prev=document.getElementById('prev'),next=document.getElementById('next');
+  var stage=document.getElementById('pgs');var nums=document.getElementById('pgnums');
+  function top(){window.scrollTo({top:0,behavior:'smooth'});}
+  pgs.forEach(function(p,i){var b=document.createElement('button');b.className='pgnum';b.textContent=i+1;b.setAttribute('aria-label','Go to page '+(i+1));b.addEventListener('click',function(){cur=i;render();top();});nums.appendChild(b);});
+  function sizeStage(){ stage.style.height=''; }
+  function render(){pgs.forEach(function(p,i){p.className='pg '+(i===cur?'is-active':(i<cur?'is-left':'is-right'));});fol.textContent='Page '+(cur+1)+' of '+pgs.length;prev.disabled=(cur===0);next.disabled=(cur===pgs.length-1);Array.prototype.forEach.call(nums.children,function(b,i){b.className='pgnum'+(i===cur?' on':'');});sizeStage();}
+  window.addEventListener('resize',sizeStage);
+  window.addEventListener('load',sizeStage);
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(sizeStage);}
+  next.addEventListener('click',function(){if(cur<pgs.length-1){cur++;render();top();}});
+  prev.addEventListener('click',function(){if(cur>0){cur--;render();top();}});
+  document.querySelectorAll('.jump').forEach(function(b){b.addEventListener('click',function(){cur=+b.getAttribute('data-goto');render();window.scrollTo({top:0,behavior:'smooth'});});});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&cur<pgs.length-1){cur++;render();top();}if(e.key==='ArrowLeft'&&cur>0){cur--;render();top();}});
+  render();
+})();
+</script>
+
+<script src="newsletter.js" data-source="Imaginary Origin No. 20"></script>
+
+          <div id="nl-signup" style="border:1px solid #16161a;padding:11px 13px;margin:14px 0 4px;background:#fbfbf8;">
+            <div style="font-size:9.5px;letter-spacing:.10em;text-transform:uppercase;color:#3a3a40;margin-bottom:6px;">The Newsletter &#183; Opt-in</div>
+            <p style="font-size:11.5px;margin:0 0 8px;">Each issue, when it goes out. No list bought, harvested, or lifted from a conference roster. Unsubscribe by replying with the word <em>stop</em>.</p>
+            <form id="nl-form" style="display:flex;gap:5px;flex-wrap:wrap;">
+              <input type="email" id="nl-email" name="email" required autocomplete="email" placeholder="you@university.edu"
+                style="flex:1;min-width:170px;border:1px solid #16161a;padding:6px 7px;font-size:12px;font-family:inherit;background:#fff;">
+              <input type="text" id="nl-hp" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+              <button type="submit" id="nl-btn"
+                style="border:1px solid #16161a;background:#16161a;color:#fff;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;cursor:pointer;font-family:inherit;">Subscribe</button>
+            </form>
+            <div id="nl-msg" style="font-size:11px;color:#3a3a40;margin-top:7px;min-height:1em;"></div>
+          </div>
+
+<div style="max-width:47rem;margin:2rem auto 0;padding:1rem 1.2rem;border-top:1px solid #d9d3c4;font-family:'Courier New',monospace;font-size:11px;line-height:2;color:#3a3a40;">
+  <div style="letter-spacing:.14em;text-transform:uppercase;color:#8a7a3c;margin-bottom:.5rem;">Filed since No. 10 &#183; 26 September 2026</div>
+  <a href="https://totogt.github.io/geometry/book7/ch-euler.html">Book 7 &#183; Euler</a> &#8212; F&#8722;E+V on nine solids and three surfaces; &#967; by two routes on six spaces; why &#967; separates none of three Conley indices; the index of this desk&#8217;s own field, +1 at every radius, and non-vanishing on both invariant circles. 26 checks.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-conley.html">Book 7 &#183; Conley</a> &#8212; no compact isolating neighbourhood contains any of &#915;; a rescaling moves the multiplier sixty orders of magnitude and leaves the index fixed. Candidate closed. Block&nbsp;[8] compares the published normal form against the section-3b system: identical through first order, &#380;&#775; = &#969; on &#915; in both.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-smale.html">Book 7 &#183; Smale</a> &#8212; entropy exactly zero for the whole closure family, because dP/dr&#8320; is an exponential of an integral for every f.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-gelfand.html">Book 7 &#183; Gelfand</a> &#8212; dim C*(K,S) = <i>n</i>&#183;<i>p</i>, (M<sub>p</sub>)<sup>&#8853;n/p</sup>, over all 248 masks for <i>n</i> = 3&#8230;7, no violation.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-feigin.html">Book 7 &#183; Feigin</a> &#8212; H&#178;(Witt) = 1 computed; the &#8722;m forced by the M&#246;bius sl&#8322;; dual Coxeter numbers for fifteen types from Cartan matrices alone.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-newton.html">Book 7 &#183; Newton</a> &#8212; a definition names a quantity and fixes its measure; e<sup>&#8722;4&#960;</sup> is an accelerative measure and an index is an absolute one.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-whitehead-russell.html">Book 7 &#183; Whitehead and Russell</a> &#8212; sixteen of sixteen binary truth functions from the stroke; Nicod&#8217;s single primitive proposition a tautology on all 32 rows.<br>
+  <a href="https://totogt.github.io/geometry/book6/ch-the-present-king-of-france.html">Book 6 &#183; Nine Pages, No Proofs</a> &#8212; Hardy, Ramanujan and the citation whose address will not resolve; the wide-scope rule for writing a retraction.<br>
+  <a href="https://totogt.github.io/geometry/book13/ch-types-the-range-of-a-variable.html">Book 13 &#183; The Range of a Variable</a> &#8212; a type is a range, and a vicious circle is a range containing the quantifier; 57 scripts audited.<br>
+  <code>docs/rh-criteria-check.py</code> &#8212; pre-registered tests of the Lagarias and Robin inequalities, zeros on the line to height 300, and Re(&#958;&#8242;/&#958;) near the zeros; four controls, all fired. Standard library, numpy and mpmath.<br>
+  <code>tools/corpus_count.py</code> &#183; <code>tools/self_reference.py</code> &#8212; entity-aware counting, and the vicious-circle test. Both standard library only.<br>
+  <a href="https://totogt.github.io/geometry/prelude.html">Book 3 &#183; <i>The Mini-Beast</i></a> &#8212; released 26 September 2026: version 1 PDF, <a href="https://doi.org/10.5281/zenodo.22947908">10.5281/zenodo.22947908</a>; version 2 reviewed pre-release on the web, release spring 2027.<br>
+  <a href="https://totogt.github.io/geometry/g-series.html">Book 3 &#183; The g-series</a> &#8212; one canonical page: teaching labels g&#8304;, g&#178;, g&#8310;, g&#179;&#179;, g&#8310;&#8308; and levels numbered apart; the fold proved (FoldHysteresis, FoldScaling); two older axioms refuted (GSeries).<br>
+  <a href="https://totogt.github.io/geometry/chPsi-latent-capacity.html">Book 3 &#183; &#936; &#183; Latent Capacity</a> &#8212; acquired savant syndrome, neurons in a dish, the fly connectome, computronium; a status on every claim.<br>
+  Book 3 &#183; gate files this week &#8212; GSeries, FoldHysteresis, CommitmentThreshold, TubulinChecks, SubcriticalApproach, OcioChecks, EntropyChecks, FoldScaling, ScaleChecks, PolylamininChecks, CollatzChecks, EpilogueChecks, OvertureChecks. Lean&nbsp;4.32, no <code>sorry</code>, standard axioms only.<br>
+  <a href="https://totogt.github.io/geometry/book24/ch10-duality.html">Book 24 &#183; Chapter 10, Duality</a> &#8212; dual space, annihilators, quadrature, congruence, tensor products; verifier all pass; <code>Duality.lean</code> written, <b>not yet compiled</b>. Added with No.&#8202;17.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-piketty.html">Book 7 &#183; Piketty</a> &#8212; the two laws set against the book with printed pages; the verifier reported 21 PASS on the author&#8217;s Mac and reports SKIP, not PASS, where the book is absent. Added with No.&#8202;18.<br>
+  <a href="https://totogt.github.io/geometry/book26/ch19-a-toy-for-cycles-with-several-stable-states.html">Book 26 &#183; Chapter 19</a> &#8212; a toy for series with several stable states, the test&#8217;s power at about 250 points (0.17 at about 0.2 flips); verifier 0 FAIL. <a href="https://github.com/TOTOGT/geometry/blob/main/Ch19MultistabilityAlgebra.lean"><code>Ch19MultistabilityAlgebra.lean</code></a>: symmetric-case algebra, compiled on the author&#8217;s Mac, standard axioms only; first hosted build not yet seen. Added with No.&#8202;18.<br>
+  <a href="https://totogt.github.io/geometry/book14/ch05-the-machines-that-read-us.html">Book 14 &#183; Chapter 5</a> &#8212; gold sets and blind sheets for the cross-link and subject-tag tools; a labeller who is not Claude is still wanted. Added with No.&#8202;18.
+  <br><a href="https://totogt.github.io/geometry/research/index.html">Research portal</a> &#8212; Revision 3, the nodal note, the orthogenesis note and the formalization targets, each with a status on every claim; none formally verified. Added with No.&#8202;19.<br>
+  <a href="https://totogt.github.io/geometry/book31/index.html">Book XXXI</a> &#8212; Computational Jurisprudence: plan, ontology design and the admissible-versus-accessible definition; no result. Added with No.&#8202;19. <br>
+  <a href="https://github.com/TOTOGT/geometry">catgt/lean/DNLSNorm.lean and DNLSStepNorm.lean</a> &#8212; norm conserved along solutions of the continuous DNLS chain (conditional on a solution existing), and the exact norm law for the explicit Euler step. Compiled in CI, runs recorded 28 November. Added with No.&#8202;20.
+</div>
+</body>
+</html>
