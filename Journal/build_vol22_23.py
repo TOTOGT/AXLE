@@ -491,7 +491,7 @@ def assemble(n):
     body = "\n".join(pages)
     if n == 22:
         topnav = ('<a href="vol21.html" style="color:#16161a;">&#8592; No. 21</a> &#183; ' +
-                  ('<a href="vol23.html" style="color:#16161a;">No. 23 &#8594;</a>' if HAS_NEXT else 'No. 22 (latest)'))
+                  ('No. 22 &#183; <a href="vol23.html" style="color:#16161a;">No. 23 &#8594;</a>' if HAS_NEXT else 'No. 22 (latest)'))
         body = body.replace("@@TOPNAV22@@", topnav)
     out = head(n, re.sub("&#8217;", "\u2019", title).replace("&#8217;", "\u2019"), desc)
     out += "<body>\n\n<div class=\"stage\"><div class=\"pgs\" id=\"pgs\">\n\n" + body + "\n\n</div>\n"
