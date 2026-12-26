@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imaginary Origin &#8212; The Generative Science Journal &#8212; Vol. &#937; No. 22 &#8212; The Arithmetic of Contraction, the Ternary Tower, and the Distance to One Half</title>
+<meta name="description" content="Vol. &#937; No. 22, 19 December 2026. The Collatz stationary law on the ternary tower: a rate trapped between one half and 11/21 by a compiled proof, the distance to one half, a continuous-integration report that hid failures and its correction, evidence classes, and Part 16 of the Reading Room serial.">
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;background:#dedcd3;color:#16161a;font-family:'Libre Caslon Text',Georgia,serif;line-height:1.42;padding:20px 14px 30px;}
+a{color:#16161a;}
+.stage{perspective:2200px;position:relative;max-width:920px;margin:0 auto;}
+.pgs{position:relative;min-height:620px;}
+.pg{position:absolute;top:0;left:0;width:100%;background:#fdfdfb;padding:26px 30px;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s ease;backface-visibility:hidden;box-shadow:0 2px 6px rgba(0,0,0,.16);}
+.pg.is-left{transform:rotateY(40deg) translateX(-40px) scale(.95);opacity:0;z-index:1;}
+.pg.is-right{transform:rotateY(-40deg) translateX(40px) scale(.95);opacity:0;z-index:1;}
+.pg.is-active{transform:none;opacity:1;z-index:2;}
+.hd{font-family:'Libre Caslon Display',Georgia,serif;line-height:1.08;}
+.kick{font-size:8.5px;text-transform:uppercase;letter-spacing:.12em;color:#56565c;}
+.pg p{font-size:12.5px;text-align:justify;margin:0 0 8px;}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#56565c;border-bottom:1px solid #16161a;padding-bottom:4px;margin-bottom:12px;}
+.emblem{border:1.5px solid #16161a;border-radius:7px;padding:.05em .32em;font-size:.86em;}
+.lead a,.pg .rl a{color:#16161a;text-decoration:none;border-bottom:1px solid #b9b9b0;}
+.pg .rl a:hover,.lead a:hover{border-bottom-color:#16161a;}
+.rl{font-size:12px;}
+.jump{background:none;border:none;padding:0;margin:0;font-family:inherit;font-size:11.5px;color:#16161a;cursor:pointer;text-align:left;border-bottom:1px solid #b9b9b0;}
+.jump:hover{border-bottom-color:#16161a;}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px auto 0;max-width:920px;}
+.nav button{font-family:'Libre Caslon Text',Georgia,serif;font-size:13px;background:#fdfdfb;border:1px solid #16161a;padding:6px 18px;cursor:pointer;color:#16161a;}
+.nav button:hover{background:#efece2;}
+.nav button:disabled{opacity:.35;cursor:default;}
+.fol{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#3a3a40;min-width:96px;text-align:center;}
+.colophon{max-width:920px;margin:14px auto 0;font-size:10px;color:#5a5a56;text-align:center;line-height:1.7;}
+.colophon a{color:#5a5a56;}
+.tag{display:inline-block;font-size:9px;text-transform:uppercase;letter-spacing:.06em;border:1px solid #16161a;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle;}
+table.led{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0 4px;}
+table.led th{text-align:left;font-weight:400;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#56565c;border-bottom:1px solid #16161a;padding:3px 6px 4px;}
+table.led td{border-bottom:1px solid #e2e0d8;padding:5px 6px;vertical-align:top;}
+table.led td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.pull{border-left:2px solid #16161a;padding:2px 0 2px 12px;margin:10px 0;font-style:italic;color:#3a3a40;font-size:12px;}
+.stat{border:1px solid #16161a;padding:9px 11px;background:#fbfbf8;}
+.stat b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-size:21px;line-height:1.1;}
+.open{display:inline-block;font-size:8.5px;text-transform:uppercase;letter-spacing:.07em;border:1px solid #8a2f2f;color:#8a2f2f;border-radius:3px;padding:1px 5px;margin-left:5px;vertical-align:middle;}
+.pt{background:#f6f4ec;border-left:2px solid #b9b9b0;padding:8px 12px;margin-top:10px;}
+.pt p{font-size:11.5px;color:#3a3a40;}
+
+/* ── mobile ─────────────────────────────────────── */
+@media (max-width:760px){
+  body{padding:10px 8px 22px;}
+  .pg{padding:16px 15px;}
+  .pgs{min-height:0;}
+  /* every two-column layout collapses */
+  .lead{grid-template-columns:1fr !important;gap:12px !important;}
+  .lead > div{border-right:0 !important;padding-right:0 !important;}
+  .pg .rl[style*="grid"]{display:block !important;}
+  .pg .rl[style*="grid"] > div{border-right:0 !important;padding-right:0 !important;margin-bottom:14px;}
+  .pg > div[style*="grid-template-columns"]{grid-template-columns:1fr !important;}
+  /* masthead */
+  .pg > div[style*="1fr auto 1fr"]{grid-template-columns:1fr !important;text-align:center;gap:6px;}
+  .pg > div[style*="1fr auto 1fr"] > div{text-align:center !important;max-width:none !important;}
+  /* running heads and date strip wrap instead of squashing */
+  .runhead{flex-wrap:wrap;gap:4px;}
+  /* tables: tighter, allow wrap */
+  table.led{font-size:10.5px;}
+  table.led td,table.led th{padding:4px 3px;word-break:break-word;}
+  table.led td.num{text-align:left;}
+  /* type */
+  .pg p{font-size:13px;text-align:left;}
+  .rl{font-size:12.5px;}
+  .stat b{font-size:19px;}
+  .nav{gap:8px;}
+  .nav button{padding:8px 12px;font-size:12px;}
+  .fol{min-width:0;font-size:10px;}
+}
+
+/* ── navigation, reworked ───────────────────────── */
+.nav{position:sticky;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;
+     gap:8px;flex-wrap:wrap;background:#fdfdfb;border-top:1px solid #16161a;
+     box-shadow:0 -2px 8px rgba(22,22,26,.10);padding:8px 10px;margin-top:14px;}
+.nav button{font-family:inherit;font-size:12px;padding:5px 10px;border:1px solid #16161a;
+     background:#fdfdfb;color:#16161a;cursor:pointer;}
+.nav button:disabled{opacity:.32;cursor:default;}
+.nav .fol{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#3a3a40;margin:0 4px;}
+#pgnums{display:flex;gap:4px;flex-wrap:wrap;}
+button.pgnum{min-width:26px;padding:4px 7px;font-size:12px;}
+button.pgnum.on{background:#16161a;color:#fdfdfb;font-weight:bold;}
+.nav .hint{font-size:9.5px;color:#6a6a70;width:100%;text-align:center;}
+@media (max-width:760px){ .nav .hint{display:none;} .nav button{font-size:11px;padding:4px 8px;} }
+
+/* ── root cause: the active page must own its own height ──
+   .pg is absolutely positioned and .pgs was sized by JS after load.
+   When MathJax re-rendered, the page outgrew the stale height and
+   overflowed on top of the nav strip. Letting the active page sit in
+   normal flow makes the container grow with it and removes the sync. */
+#pgs .pg.is-active{position:relative;}
+#pgs{min-height:0;}
+
+/* ---- Print / archival PDF (added with No. 20; formatting only, screen unchanged) ---- */
+@media print{
+  @page{size:Letter;margin:.6in}
+  html,body{background:#fff!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .stage{perspective:none!important;max-width:none!important}
+  #pgs,.pgs{height:auto!important;min-height:0!important}
+  .pg,.pg.is-left,.pg.is-right,.pg.is-active{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;break-after:page;page-break-after:always}
+  .pg:last-of-type{break-after:auto;page-break-after:auto}
+  .nav,#nl-signup{display:none!important}
+  p,blockquote,figure,.stat{orphans:3;widows:3}
+  h1,h2,h3{break-after:avoid}
+  blockquote,figure,.stat{break-inside:avoid}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+
+<div class="stage"><div class="pgs" id="pgs">
+
+<section class="pg is-active">
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding-bottom:6px;">
+      <div style="border:1px solid #16161a;padding:5px 8px;font-size:9px;max-width:158px;"><b style="font-size:8px;">THE MOTTO</b><br><span style="font-style:italic;">&#8220;i, the rotation; o, the point it turns about.&#8221;</span></div>
+      <div style="text-align:center;" class="kick">Vol. &#937; &#183; No. 22<br>The Generative Science Journal</div>
+      <div style="text-align:right;" class="kick">Newark, N.J.<br>Free &#183; CC BY 4.0<br><a href="vol21.html" style="color:#16161a;">&#8592; No. 21</a> &#183; No. 22 &#183; <a href="vol23.html" style="color:#16161a;">No. 23 &#8594;</a></div>
+    </div>
+    <div style="text-align:center;border-top:1px solid #16161a;border-bottom:1px solid #16161a;padding:8px 0 6px;"><div style="font-family:'UnifrakturMaguntia',serif;font-size:clamp(34px,7vw,60px);line-height:1;">Imaginary Origin</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#3a3a40;border-bottom:1px solid #16161a;padding:4px 1px;"><span>Saturday, December 19, 2026</span><span style="text-transform:none;font-size:12px;">emblem: <span class="emblem">$g^{22}$</span></span><span>Morning Edition</span></div>
+    <div class="kick" style="text-align:center;padding:3px 0 0;">ISSN 3144-6787 (Online) &#183; assigned by the U.S. ISSN Center, Library of Congress &#183; published by G6 LLC</div>
+    <div class="lead" style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:14px;">
+      <div style="border-right:1px solid #d0d0c8;padding-right:16px;">
+        <div class="kick" style="margin-bottom:4px;">Editorial &#183; Cover story</div>
+        <div class="hd" style="font-size:clamp(22px,3.6vw,30px);">The Arithmetic of Contraction</div>
+        <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:5px 0 9px;padding-bottom:8px;border-bottom:1px solid #d0d0c8;">A rate has been caught between one half and eleven twenty-firsts by a proof a compiler accepted. Whether it equals one half is the question this issue keeps open, and it says plainly which numbers are proved and which are only observed.</div>
+        <p>The Collatz map sends an even number <i>n</i> to <i>n</i>/2 and an odd one to 3<i>n</i>+1, and the open question is whether every start reaches 1. This issue does not answer it, and nothing here bears on whether any orbit converges. It reports on a smaller question that the journal&#8217;s laboratory has been able to state exactly and, in part, to prove. Write the odd step in the shortened form (3<i>n</i>+1)/2 and read the two branches as a coin flip: from a residue <i>x</i> modulo 3<sup><i>a</i></sup>, go to <i>x</i>/2 with probability one half and to (3<i>x</i>+1)/2 with probability one half. Because 2 has an inverse modulo any power of 3, this is a Markov chain on a finite set of 3<sup><i>a</i></sup> states, and it has one stationary distribution. Call <i>M</i><sub><i>a</i></sub> the largest probability that distribution gives to a single residue.</p>
+        <p>The finding is about how fast <i>M</i><sub><i>a</i></sub> shrinks as the modulus grows. Two Lean modules, compiled in public continuous integration (the Collatz repository&#8217;s run 44 for the window and run 47 for the rest, both read on their run pages by this desk), establish that (&#189;)<sup><i>a</i></sup> &#8804; <i>M</i><sub><i>a</i></sub> &#8804; (22/63)(11/21)<sup><i>a</i>&#8722;2</sup>, that <i>M</i><sub><i>a</i>+<i>b</i></sub> &#8804; <i>M</i><sub><i>a</i></sub><i>M</i><sub><i>b</i></sub>, and therefore, by Fekete&#8217;s lemma, that the geometric rate &#955; = lim <i>M</i><sub><i>a</i></sub><sup>1/<i>a</i></sup> exists and lies between &#189; and 11/21, about 0.5238. The table on <span class="jump" data-goto="2" style="text-decoration:underline;cursor:pointer;">Page 3</span> shows the first seven values computed for this issue: <i>M</i><sub>2</sub> is 22/63 to six places, and <i>M</i><sub>7</sub> is about 0.01136.</p>
+        <div class="pull">A rate trapped between &#189; and 11/21 is a theorem. A rate of exactly &#189; is a hope with a numerical shadow.</div>
+        <p>The shadow is real but is not yet part of the proved results. Finite certificates computed in exact integer arithmetic suggest the rate may be at most 0.5089 (from a third-order certificate) and, with larger ones, as low as 0.5002. Turning such a certificate into a statement about &#955; requires a bridge theorem, and that bridge is a draft that has not yet been through the compiler. <span class="jump" data-goto="3" style="text-decoration:underline;cursor:pointer;">Page 4</span> says what happened this week when a green mark on the continuous-integration page turned out to hide failures, and why the correction was recorded and not smoothed over. <span class="jump" data-goto="1" style="text-decoration:underline;cursor:pointer;">Page 2</span> shows the tower of residues on which the chain lives.</p>
+        <p style="font-size:11.5px;color:#3a3a40;">Also in this issue: <span class="jump" data-goto="4" style="text-decoration:underline;cursor:pointer;">Page 5</span> carries corrections, the evidence classes used on every page, the open desk and the institutional note. The Reading Room, <span class="jump" data-goto="5" style="text-decoration:underline;cursor:pointer;">Page 6</span>, carries Part 16 of the serial.</p>
+      </div>
+      <div>
+        <div class="kick" style="border-bottom:1px solid #16161a;padding-bottom:3px;margin-bottom:7px;">The one number to carry</div>
+        <p style="font-size:11.5px;">&#189; &#8804; &#955; &#8804; 11/21. That is 0.5000 to 0.5238. Everything between is open, and one half is the bottom of the allowed range, not a finding.</p>
+        <div class="stat" style="margin-top:9px;">
+          <span class="kick">The status ledger for this issue</span>
+          <div style="font-family:'Courier New',monospace;font-size:11.5px;line-height:1.55;">window on M_a<br>&nbsp;&nbsp;compiled in CI (run 44)<br>submultiplicative, limit<br>&nbsp;&nbsp;compiled in CI (run 47)<br>&#955; = &#189;<br>&nbsp;&nbsp;open<br>rates 0.5089 &#8230; 0.5002<br>&nbsp;&nbsp;numerical, not established<br>bridge to the rates<br>&nbsp;&nbsp;draft, never compiled</div>
+          <span class="kick">As recorded 19 December</span>
+        </div>
+        <p style="font-size:11px;color:#3a3a40;margin-top:9px;">The sources: the <a href="https://github.com/TOTOGT/Collatz-Spectral-Geometry">Collatz repository</a> and <a href="https://github.com/TOTOGT/Collatz-Spectral-Geometry/actions/runs/50518796651">CI run 50518796651</a>. No Collatz convergence claim is made anywhere in this issue.</p>
+      </div>
+    </div>
+  </section>
+<section class="pg is-right">
+    <div class="runhead"><span>Imaginary Origin &#183; Vol. &#937; No. 22</span><span>Page 2 &#183; The Ternary Tower</span></div>
+    <div class="hd" style="font-size:clamp(20px,3.2vw,26px);">The Tower of Residues, and the One Law That Lives on It</div>
+    <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:4px 0 10px;">Why powers of three, what &#8216;stationary&#8217; means here, and what the three structural facts say and do not say.</div>
+    <div class="kick" style="margin:6px 0 4px;">Why the tower</div>
+    <p>The odd step of the shortened map multiplies by 3, so the residues modulo powers of 3 are the coordinates in which that step is easiest to follow: knowing <i>x</i> modulo 3<sup><i>a</i></sup>, one halving or one odd step gives the new residue modulo 3<sup><i>a</i></sup> exactly, with no information lost. That is a modelling choice of the programme. It is not a theorem about Collatz orbits, and the chain below is an averaged object, not a single trajectory.</p>
+    <svg viewBox="0 0 560 250" role="img" aria-label="The ternary tower: residues modulo 3, 9 and 27, each residue joined to the residue modulo 3 below it" style="width:100%;max-width:560px;height:auto;display:block;margin:6px auto;">
+  <style>.t{font:10px 'Libre Caslon Text',Georgia,serif;fill:#16161a}.s{stroke:#16161a;stroke-width:.8;fill:none}.n{fill:#fdfdfb;stroke:#16161a;stroke-width:1}.n.hi{fill:#16161a}</style>
+  <text class="t" x="6" y="38">mod 3 (a=1)</text>
+  <text class="t" x="6" y="112">mod 9 (a=2)</text>
+  <text class="t" x="6" y="206">mod 27 (a=3)</text>
+  <g id="tw"></g>
+  <text class="t" x="120" y="246" style="font-style:italic">each residue sits above the residue it reduces to; lines run from level a+1 to level a</text>
+</svg>
+<script>
+(function(){var g=document.getElementById('tw'),ns='http://www.w3.org/2000/svg',X0=150,W=400;
+function pos(level,i){var n=Math.pow(3,level+1);return [X0+W*(i+.5)/n, [30,104,198][level]];}
+function mk(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e;}
+for(var lv=1;lv<3;lv++){var n=Math.pow(3,lv+1);for(var i=0;i<n;i++){var p=pos(lv,i),q=pos(lv-1,i%Math.pow(3,lv));mk('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],'class':'s'});}}
+for(var lv=0;lv<3;lv++){var n=Math.pow(3,lv+1);for(var i=0;i<n;i++){var p=pos(lv,i);mk('circle',{cx:p[0],cy:p[1],r:lv==2?3.2:5,'class':'n'+(i==n-1?' hi':'')});}}
+})();
+</script>
+    <p style="font-size:11px;color:#3a3a40;margin-top:-2px;">Figure 1. Original diagram for this issue: residues modulo 3, 9 and 27. Each residue modulo 3<sup><i>a</i>+1</sup> is joined to the one modulo 3<sup><i>a</i></sup> it reduces to. The filled point is the residue &#8722;1 at each level.</p>
+    <div class="kick" style="margin:10px 0 4px;">Three structural facts</div>
+    <p><b>Existence and uniqueness.</b> On each level the chain has exactly one stationary distribution &#960;<sub><i>a</i></sub>. <b>Marginal consistency.</b> Adding up &#960;<sub><i>a</i>+1</sub> over the three residues that reduce to the same residue modulo 3<sup><i>a</i></sup> gives &#960;<sub><i>a</i></sub>, so the laws fit together into one law on the whole tower. <b>Mass bound.</b> No single residue carries more than the window&#8217;s upper bound on <span class="jump" data-goto="2" style="text-decoration:underline;cursor:pointer;">Page 3</span>. The repository&#8217;s results register records the first two as proved with Lean files; this desk read the compile receipts for the window and for the rate limit (runs 44 and 47) and has not re-read the receipt for each of the first two this week, so they are carried here as <i>recorded</i>, not as independently re-checked.</p>
+    <div class="pt"><p><b>What the law does not do.</b> It does not say that a given orbit visits residues with these frequencies, and it does not say anything about whether orbits end at 1. It is a property of a Markov chain defined on the tower, studied for its own sake and as a way of seeing the arithmetic of the two branches.</p></div>
+    <div class="kick" style="margin:10px 0 4px;">A check anyone can run</div>
+    <p>The window on <span class="jump" data-goto="2" style="text-decoration:underline;cursor:pointer;">Page 3</span> is not taken on trust from the Lean file: the values of <i>M</i><sub><i>a</i></sub> for <i>a</i> = 1 to 7 were computed here by power iteration on the 3<sup><i>a</i></sup> &#215; 3<sup><i>a</i></sup> transition matrix (floating point, so evidence class <i>numerical</i>), and each sits inside its window. Level 7 has 2,187 states. Beyond about level 8 this naive computation stops being cheap, which is the practical reason certificates are needed.</p>
+  </section>
+<section class="pg is-right">
+    <div class="runhead"><span>Imaginary Origin &#183; Vol. &#937; No. 22</span><span>Page 3 &#183; The Theorem</span></div>
+    <div class="hd" style="font-size:clamp(20px,3.2vw,26px);">The Theorem, and the Distance to One Half</div>
+    <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:4px 0 10px;">Two bounds and a product rule give a limit. The limit lies in a window whose floor is one half.</div>
+    <p><b>Statement.</b> For <i>a</i> &#8805; 2, (&#189;)<sup><i>a</i></sup> &#8804; <i>M</i><sub><i>a</i></sub> &#8804; (22/63)(11/21)<sup><i>a</i>&#8722;2</sup>. For all <i>a</i>, <i>b</i> &#8805; 1, <i>M</i><sub><i>a</i>+<i>b</i></sub> &#8804; <i>M</i><sub><i>a</i></sub> <i>M</i><sub><i>b</i></sub>. Hence log <i>M</i><sub><i>a</i></sub> is subadditive, and by Fekete&#8217;s lemma the limit &#955; = lim <i>M</i><sub><i>a</i></sub><sup>1/<i>a</i></sup> exists and equals the infimum of <i>M</i><sub><i>a</i></sub><sup>1/<i>a</i></sup>. The window then gives &#189; &#8804; &#955; &#8804; 11/21. <b>Status:</b> the two modules carrying the window and the product rule with the limit were compiled in public CI, runs 44 and 47, both read here.</p>
+    <p><b>What it does not say.</b> It does not say &#955; = &#189;, and it does not rule out any value in the window. Because &#955; is the infimum, every entry of the last column below is an upper bound on it, and none of them yet beats 11/21 &#8776; 0.5238. They are all larger, and they fall, as a sequence converging to something at most 0.5238 should.</p>
+    <div style="overflow-x:auto;"><table class="led">
+      <tr><th>a</th><th>states 3<sup>a</sup></th><th>(&#189;)<sup>a</sup></th><th><i>M</i><sub>a</sub> (computed)</th><th>upper window</th><th><i>M</i><sub>a</sub><sup>1/a</sup></th></tr>
+      <tr><td class="num">1</td><td class="num">3</td><td class="num">0.500000</td><td class="num"><b>0.666667</b></td><td class="num">&#8212;</td><td class="num">0.6667</td></tr><tr><td class="num">2</td><td class="num">9</td><td class="num">0.250000</td><td class="num"><b>0.349206</b></td><td class="num">0.349206</td><td class="num">0.5909</td></tr><tr><td class="num">3</td><td class="num">27</td><td class="num">0.125000</td><td class="num"><b>0.177651</b></td><td class="num">0.182918</td><td class="num">0.5622</td></tr><tr><td class="num">4</td><td class="num">81</td><td class="num">0.062500</td><td class="num"><b>0.089735</b></td><td class="num">0.095814</td><td class="num">0.5473</td></tr><tr><td class="num">5</td><td class="num">243</td><td class="num">0.031250</td><td class="num"><b>0.045176</b></td><td class="num">0.050188</td><td class="num">0.5382</td></tr><tr><td class="num">6</td><td class="num">729</td><td class="num">0.015625</td><td class="num"><b>0.022671</b></td><td class="num">0.026289</td><td class="num">0.5320</td></tr><tr><td class="num">7</td><td class="num">2187</td><td class="num">0.007812</td><td class="num"><b>0.011362</b></td><td class="num">0.013770</td><td class="num">0.5275</td></tr>
+    </table></div>
+    <p style="font-size:11px;color:#3a3a40;">Table 1. Values of <i>M</i><sub>a</sub> computed for this issue by floating-point power iteration (evidence class: numerical). Upper window is (22/63)(11/21)<sup>a&#8722;2</sup>; at a = 2 it equals <i>M</i><sub>2</sub> to the six places shown.</p>
+    <div class="kick" style="margin:10px 0 4px;">Try it</div>
+    <div id="rw" style="border:1px solid #16161a;background:#fbfbf8;padding:10px 12px;">
+      <label style="font-size:11.5px;">Level <i>a</i>: <input id="rw-a" type="range" min="1" max="7" value="3" style="vertical-align:middle;width:55%;"> <b id="rw-av">3</b></label>
+      <div id="rw-out" style="font-family:'Courier New',monospace;font-size:11.5px;line-height:1.6;margin:6px 0;"></div>
+      <svg id="rw-svg" viewBox="0 0 520 190" role="img" aria-label="Chart on a logarithmic scale of the lower window, the computed M_a, and the upper window against the level a" style="width:100%;max-width:520px;height:auto;display:block;"></svg>
+      <div style="font-size:10.5px;color:#3a3a40;font-style:italic;">Figure 2. Logarithmic vertical scale. Lower line: (&#189;)<sup>a</sup>. Upper line: the proved upper window. Dots: computed <i>M</i><sub>a</sub> (numerical). The selected level is marked.</div>
+    </div>
+    <script>
+    (function(){
+      var M=[0.666667,0.349206,0.177651,0.089735,0.045176,0.022671,0.011362];
+      var s=document.getElementById('rw-a'),o=document.getElementById('rw-out'),v=document.getElementById('rw-av'),svg=document.getElementById('rw-svg');
+      var ns='http://www.w3.org/2000/svg';
+      function lo(a){return Math.pow(.5,a);} function hi(a){return a<2?1:(22/63)*Math.pow(11/21,a-2);}
+      var X0=44,X1=500,Y0=14,Y1=164,LMIN=Math.log(.005),LMAX=Math.log(1);
+      function X(a){return X0+(X1-X0)*(a-1)/6;} function Y(p){return Y1-(Y1-Y0)*(Math.log(p)-LMIN)/(LMAX-LMIN);}
+      function el(t,at,tx){var e=document.createElementNS(ns,t);for(var k in at)e.setAttribute(k,at[k]);if(tx)e.textContent=tx;svg.appendChild(e);return e;}
+      function draw(a){
+        while(svg.firstChild)svg.removeChild(svg.firstChild);
+        el('line',{x1:X0,y1:Y1,x2:X1,y2:Y1,stroke:'currentColor','stroke-width':.8});
+        el('line',{x1:X0,y1:Y0,x2:X0,y2:Y1,stroke:'currentColor','stroke-width':.8});
+        [1,.1,.01].forEach(function(p){el('line',{x1:X0-3,y1:Y(p),x2:X0,y2:Y(p),stroke:'currentColor'});el('text',{x:X0-6,y:Y(p)+3,'text-anchor':'end','font-size':9,fill:'currentColor'},String(p));});
+        for(var i=1;i<=7;i++)el('text',{x:X(i),y:Y1+13,'text-anchor':'middle','font-size':9,fill:'currentColor'},String(i));
+        el('text',{x:(X0+X1)/2,y:186,'text-anchor':'middle','font-size':9,fill:'currentColor'},'level a');
+        var pl='',ph='';for(var i=1;i<=7;i++){pl+=(i>1?' ':'')+X(i)+','+Y(lo(i));ph+=(i>1?' ':'')+X(i)+','+Y(hi(i));}
+        el('polyline',{points:pl,fill:'none',stroke:'currentColor','stroke-width':1,'stroke-dasharray':'4 3'});
+        el('polyline',{points:ph,fill:'none',stroke:'currentColor','stroke-width':1});
+        for(var i=1;i<=7;i++)el('circle',{cx:X(i),cy:Y(M[i-1]),r:i===a?4.5:2.6,fill:i===a?'currentColor':'none',stroke:'currentColor'});
+        el('line',{x1:X(a),y1:Y0,x2:X(a),y2:Y1,stroke:'currentColor','stroke-width':.5,'stroke-dasharray':'2 3'});
+      }
+      function upd(){var a=+s.value;v.textContent=a;var m=M[a-1];
+        o.innerHTML='3^'+a+' = '+Math.pow(3,a)+' states<br>lower (1/2)^a = '+lo(a).toFixed(6)+'<br>M_a (computed) = '+m.toFixed(6)+'<br>upper window = '+(a<2?'n/a (window starts at a = 2)':hi(a).toFixed(6))+'<br>M_a^(1/a) = '+Math.pow(m,1/a).toFixed(4)+'  (upper bound on lambda; 11/21 = 0.5238)';
+        draw(a);}
+      s.addEventListener('input',upd);upd();
+    })();
+    </script>
+    <div class="kick" style="margin:10px 0 4px;">References</div>
+    <p style="font-size:11px;">M. Fekete, &#8220;&#220;ber die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen Koeffizienten,&#8221; <i>Mathematische Zeitschrift</i> 17 (1923), for the subadditive lemma. J. C. Lagarias, &#8220;The 3<i>x</i>+1 problem and its generalizations,&#8221; <i>American Mathematical Monthly</i> 92 (1985), 3&#8211;23, for the shortened map and the survey. Both are cited from the standard literature and were not re-opened for this issue. The Lean statements: <a href="https://github.com/TOTOGT/Collatz-Spectral-Geometry">Collatz repository</a>, modules RateSandwich and Submultiplicative.</p>
+  </section>
+<section class="pg is-right">
+    <div class="runhead"><span>Imaginary Origin &#183; Vol. &#937; No. 22</span><span>Page 4 &#183; When Green Means Failure</span></div>
+    <div class="hd" style="font-size:clamp(20px,3.2vw,26px);">When Green Means Failure</div>
+    <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:4px 0 10px;">A report that three probes had passed was relayed to this desk on 19 December. The run page said they had failed. The record keeps both.</div>
+    <div class="kick" style="margin:6px 0 4px;">What was reported, and what the page said</div>
+    <p>The repository&#8217;s workflow compiles each Lean module and then prints a summary that lists, for the modules allowed to fail as drafts, which built and which did not. The workflow as a whole is marked <b>Success</b> even when a draft fails, so a reader who stops at the mark learns nothing about the drafts. A summary relayed to this desk said that the probes for third-order certificates of size five, six and seven had passed with build times of a few seconds, and that the next step could proceed. This desk opened <a href="https://github.com/TOTOGT/Collatz-Spectral-Geometry/actions/runs/50518796651">run 50518796651</a>, on commit 41e2a71, and read the summary itself. Submultiplicative, and the probes for sizes three and four, were clean. The probes for five, six and seven were not: each stopped with &#8220;maximum recursion depth has been reached.&#8221; Nothing downstream was run on the relayed claim. The error was reported back the same day, and its author checked the run and retracted the earlier report.</p>
+    <div class="pull">The mark said Success because failure was permitted. The summary underneath said which modules failed. The page that matters is the second one.</div>
+    <div class="kick" style="margin:10px 0 4px;">What the failure is, and is not</div>
+    <p>It is a resource limit in the compiler&#8217;s kernel, hit while it evaluated a decision over a table of residue classes by repeated list lookup. It is not a finding that any certificate is wrong; the arithmetic of the certificates was checked separately, in exact integers, by a script and a second mirror of the same inequality. The fix being tried is a locally raised recursion limit, keeping the plain decision procedure and the standard-axioms rule, and avoiding repeated linear indexing. That change has been committed locally and <b>has not been compiled</b>; the first public build of it is still to come. The failed run is kept in the repository as a history record, not overwritten.</p>
+    <div class="kick" style="margin:10px 0 4px;">The unfinished half</div>
+    <div style="overflow-x:auto;"><table class="led">
+      <tr><th>size <i>j</i></th><th>rate bound from the certificate</th><th>state</th></tr>
+      <tr><td class="num">2</td><td class="num">0.523809524 (= 11/21)</td><td>the proved window&#8217;s upper end</td></tr>
+      <tr><td class="num">3</td><td class="num">0.508895985</td><td>probe compiled; end-to-end module drafted, not compiled</td></tr>
+      <tr><td class="num">4</td><td class="num">0.504655451</td><td>probe compiled; end-to-end module drafted, not compiled</td></tr>
+      <tr><td class="num">5&#8211;7</td><td class="num">0.503291699, 0.501410545, 0.500723908</td><td>probes failed in run 50518796651; retry drafted, untested</td></tr>
+      <tr><td class="num">8&#8211;11</td><td class="num">0.500565759 &#8230; 0.500210795</td><td>numbers generated; no Lean module; size 11 has 118,098 unit classes</td></tr>
+    </table></div>
+    <p style="font-size:11px;color:#3a3a40;">Table 2. Certificate sizes and their numerical rate bounds, from the repository&#8217;s exact-integer generator. <b>None of the rates below 11/21 is an established result</b> until the bridge theorem and the data modules have compiled and had their axioms printed. A &#8220;probe&#8221; checks the finite inequality over the table; it does not by itself prove anything about &#955;.</p>
+  </section>
+<section class="pg is-right">
+    <div class="runhead"><span>Imaginary Origin &#183; Vol. &#937; No. 22</span><span>Page 5 &#183; Corrections and the Open Desk</span></div>
+    <div class="hd" style="font-size:clamp(20px,3.2vw,26px);">Corrections, Evidence Classes, and What Is Still Unchecked</div>
+    <div style="font-size:12px;color:#3a3a40;font-style:italic;margin:4px 0 10px;">Every claim in this issue carries one of six classes. A claim without one should be read as unclassified.</div>
+    <div class="kick" style="margin:6px 0 4px;">Corrections</div>
+    <p><b>A relayed continuous-integration report</b> (19 December) said probes for sizes five to seven passed. They failed (Page 4). Corrected the same day; the failure record is kept.</p>
+    <p><b>The serial&#8217;s issue date.</b> This desk&#8217;s notes had No. 21 on 19 December; the file in the repository is dated 12 December and carries Part 15, so this issue carries Part 16. Corrected 19 December.</p>
+    <div class="kick" style="margin:10px 0 4px;">Evidence classes used in this issue</div>
+    <div style="overflow-x:auto;"><table class="led">
+      <tr><th>class</th><th>meaning</th><th>examples here</th></tr>
+      <tr><td><b>CI-compiled</b></td><td>accepted by the Lean kernel in public CI; axiom print read</td><td>window on <i>M</i><sub>a</sub>; product rule; limit &#955;</td></tr>
+      <tr><td><b>Recorded</b></td><td>stated as proved in the repository register; compile receipt not re-read here</td><td>existence, uniqueness and consistency of &#960;</td></tr>
+      <tr><td><b>Numerical</b></td><td>floating-point or finite computation; not a proof</td><td>Table 1; the rates below 11/21</td></tr>
+      <tr><td><b>Draft, untested</b></td><td>Lean written, never compiled</td><td>the bridge, the size-3 and size-4 modules, the retry of the probes</td></tr>
+      <tr><td><b>Open</b></td><td>unresolved</td><td>&#955; = &#189;</td></tr>
+      <tr><td><b>Cited</b></td><td>from the literature, not re-read for this issue</td><td>Fekete, Lagarias</td></tr>
+    </table></div>
+    <div class="kick" style="margin:10px 0 4px;">Verification ledger</div>
+    <p>Checked for this issue: both run pages read directly (run 44 and run 50518796651; run 47 in the same session); the seven values of <i>M</i><sub>a</sub> recomputed and compared with the window; the table of certificate rates compared with the repository&#8217;s generator output; the serial text compared word for word with its source file by the build script. Not checked: any compile of the draft modules; any independent human review of the Lean statements against the mathematics.</p>
+    <div class="kick" style="margin:10px 0 4px;">The open desk</div>
+    <p><b>&#955; = &#189;.</b> Whether the rate equals one half. <span style="color:#8a2f2f;">open</span> &#160; <b>The bridge.</b> A compiled proof that a certificate of any size implies the stated rate bound. <span style="color:#8a2f2f;">draft, untested</span> &#160; <b>Kernel cost.</b> Whether the largest certificates can be checked at all in public CI, or must be split into independent blocks. <span style="color:#8a2f2f;">open</span> &#160; <b>Independent review</b> of the statements against their names, in the manner of No. 21&#8217;s page 4. <span style="color:#8a2f2f;">not started</span></p>
+    <div class="pt"><p>Sources for this issue: the Collatz repository and the two CI run pages named above; the serial&#8217;s source files in the author&#8217;s working copy; the numerical checks run for this issue. No secondhand news summary is relied on, and no relayed summary is relied on without reading the page it describes.</p></div>
+    <div style="border:1px solid #16161a;background:#fbfbf8;padding:10px 13px;margin:12px 0 4px;">
+      <div class="kick" style="border-bottom:1px solid #16161a;padding-bottom:3px;margin-bottom:2px;">Institutional Engagement</div>
+      <div class="kick" style="margin-bottom:7px;">G6 LLC &#183; dm3-lab &#183; AXLE</div>
+      <p style="font-size:11.5px;">G6 LLC develops research-led technologies at the intersection of mathematics, computational science, artificial intelligence and institutional knowledge.</p>
+      <p style="font-size:11.5px;">Through <a href="https://github.com/TOTOGT/DM3-lab">dm3-lab</a>, our research programme explores mathematical structures, formal verification and the foundations of computational intelligence. Imaginary Origin, published under the AXLE programme, provides a public forum for communicating this work within its broader scientific, economic and cultural context.</p>
+      <p style="font-size:11.5px;">We welcome dialogue with research institutions, technology companies, strategic partners and capital providers interested in the development and commercial application of emerging knowledge infrastructure.</p>
+      <p style="font-size:11.5px;">For institutional inquiries, research collaboration and commercial engagement, contact G6 LLC through its established communication channels.</p>
+      <p style="font-size:11px;color:#3a3a40;"><i>This is an invitation to institutional dialogue, not an investment proposal. Any actual fundraising materials should be prepared separately and reviewed appropriately.</i></p>
+    </div>
+  </section>
+<section class="pg is-right" style="background:#f0e6d2;">
+  <div class="runhead" style="padding:6px 18px 0;"><span>Imaginary Origin · The Reading Room</span><span>Page 6</span></div>
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:12px 18px 0;">
+    <div style="font-family:Georgia,'Iowan Old Style',serif;line-height:.86;color:#221a14;">
+      <span style="font-size:12px;letter-spacing:.02em;">The</span>
+      <span style="font-size:30px;letter-spacing:-.02em;">Reading Room</span>
+    </div>
+    <div style="font-family:Georgia,serif;font-size:10px;color:#b5321f;text-align:right;letter-spacing:.04em;padding-bottom:3px;white-space:nowrap;">
+      A Serial in 18 Parts · Part 16 of 18<br>Week of December 19, 2026
+    </div>
+  </div>
+  <div style="padding:0 18px;"><div aria-hidden="true" style="border-top:2px solid #221a14;border-bottom:1px solid #221a14;height:3px;margin:0 0 10px;"></div></div>
+
+  <div style="padding:0 18px 16px;">
+    <div style="font-family:Georgia,'Iowan Old Style',serif;font-size:26px;line-height:1.1;color:#221a14;margin-bottom:2px;">No. 16 What the Margin Was For</div>
+    <div style="font-family:Georgia,serif;font-style:italic;font-size:12.5px;color:#3a3a40;margin-bottom:10px;">
+      Pierre et Mademoiselle, by Pablo Nogueira Grossi  · 
+      <span style="font-size:11px;">See the note on fact &amp; fiction, below</span></div>
+
+<!--PART16:BEGIN-->
+    <p style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;opacity:.75;">São Luís, the second year — under a tree, with an audience of children</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><span style="float:left;font-family:Georgia,serif;font-size:34px;line-height:.8;padding:2px 6px 0 0;">H</span>e was quite clear about what would happen if it came out.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Not a fine. Not a stripping of office — there was no office; the office had been buried at sea in a weighted sheet with a carter inside it. A magistrate of the Parlement of Toulouse who had bribed a physician, used an unclaimed plague corpse, defrauded the crown of a colonial commission, and removed from Versailles a woman the king had informed of his intentions — that was not a matter that ended in a document.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had spent thirty years handing down sentences. He knew what this one was, and he had known it before La Rochelle, and had gone anyway.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">But it was not the hanging he thought about in the second year. That was simple, and simple things did not keep him awake.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">What kept him awake was that the same discovery would kill Marie, and Agnès, and Duval — a physician of eleven years’ loyalty who had found him a body — and possibly the ship’s captain, and that every one of them had put themselves inside his arithmetic on the strength of his assurance that it would hold.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>I have made four people into terms in an equation</i>, he thought, <i>and I am the only one of them who enjoys that sort of thing.</i></p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And yet.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">There was a thing he had begun doing under the tamarind at the end of the north road, on the afternoons when it was too hot to be anywhere else, which had started as a way of not going mad and had become the most reckless act of his life.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had begun to talk about the infinitely small.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had never published it. He wanted that understood, in the account, by whoever eventually read it: he had <i>never published it.</i></p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had written letters. Letters were different — a letter is to one man, and a man can be trusted or not trusted, and a letter can be burned by either end. He had sent Mersenne things that would have been very difficult to explain in the wrong room, and Mersenne had known exactly how to handle them, and had died in fifty-eight, and after that Fermat had been rather more careful.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">But he had never put it in a book, and he had never signed it, and where the argument was at its most dangerous he had done what he always did, which was to indicate the result and decline to write out the proof.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>There is not room in the margin.</i></p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had let two generations of correspondents believe that was a mathematician’s vanity — the tease of a man who enjoyed being the only one who knew. He had never corrected them, because the correction was worse.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The truth was that a margin is small, and a small space is a place where a thing can be <i>mentioned</i> without being <i>taught</i>, and there is a very great deal of difference in law between a man who has mentioned something and a man who has taught it.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had spent forty years mentioning.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The year was <b>1632</b>. He remembered it the way other men remembered a war.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had been thirty-one. In that year the Society of Jesus, through its Revisors General, forbade the teaching of indivisibles in its colleges — the whole method, Cavalieri’s method, the treatment of a line as though it were composed of points and an area as though it were composed of lines. Banned. Not disputed: banned, in the schools that trained nearly every educated man in Catholic Europe.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And in that same year Galileo was summoned to Rome.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Fermat had watched both from Toulouse, at thirty-one, with his own quadratures already in a drawer.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Galileo had been the most celebrated natural philosopher alive. He had had a pope who liked him. He had abjured on his knees in fifty-three, in a room, out loud, with the instruments in view, and had gone home to a house he was not permitted to leave and had died in it nine years later, blind, still under arrest.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>And that was what happened to a famous man with friends</i>, Fermat thought, <i>for saying where the earth stood.</i></p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">In fifty-one — he had been fifty — the Society had gone further and put indivisibles on the permanent list. Doctrines that could under no circumstances be taught or disseminated. Four of them touching directly on the infinitely small. Tacquet had written that the method made such war upon geometry that if it did not destroy geometry, it must itself be destroyed.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The objection was never really arithmetic. He had understood that early and had never said so aloud. The objection was that if a continuous thing is made of indivisible things, then the world is made of parts — and a world made of parts is a world that can be taken apart, and there were men whose entire authority rested on it not being that kind of world. The infinite belonged to God. It was, in the strict sense, an attribute. A man who handled it casually on paper was handling something that was not his.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Bruno had been burned for a version of that in the year sixteen hundred, and Fermat had never once heard a mathematician mention Bruno, and had always thought that silence was itself a datum.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">So: a magistrate. In Toulouse. In a parlement that had burned people within living memory, in a city that took the Faith seriously and took <i>sedition</i> more seriously, holding an office that existed to enforce exactly the kind of order the infinitely small offended against.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had been the wrong man, in the wrong city, holding the wrong ideas, with the wrong job.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And he had solved it the way he solved everything, which was to find the form of the problem that admitted an answer. He could not stop thinking it. He could not safely say it. Therefore he would think it completely and say it incompletely, and he would put the incomplete version where a small space made the incompleteness look like style.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had made his own silence into a mannerism, and had let it become his reputation, and had let men write to him for forty years calling him modest, or difficult, or coy.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>Not room in the margin.</i></p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">There had been room. There had never once been room in Toulouse.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">There was one further fact about São Luís, and he had established it in his first month, and it was the reason any of what followed was possible.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><b>There were no Jesuits.</b></p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had not believed it. He had asked three people, in three ways, over several weeks, because a Catholic colony without the Society was like a river without a bank — not unlikely, <i>structurally strange</i>, the sort of thing that indicates an error somewhere in one’s assumptions.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">There was no error. Five years before he arrived, on Pentecost Sunday of sixty-one, the residents of this town had gone to the Jesuit college of Nossa Senhora da Luz, taken the priests out of their cells, and held them prisoner in a private house. In September of that year every one of them, Vieira included, had been put aboard a ship called the <i>Sacramento</i> and sent to Lisbon.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Not by a king. Not by a bishop. By <b>the colonists</b>, who wanted Indians to enslave and had a priest telling them they could not.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Fermat took a long time with this.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had spent his life inside the machinery — thirty years administering it, and forty avoiding one particular blade of it — and he had never once considered the possibility that the machinery could simply be <i>picked up and put on a boat</i> by ordinary men who had had enough. It was not a legal act. There was no instrument for it. It had simply happened, on a Sunday, in this street, and the men who did it were still here and would point out the house.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>They ban indivisibles in Coimbra</i>, he thought, <i>and in São Luís they carry the man who banned them down to the harbour.</i></p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And the second fact, which arrived later and which he found he could not be glad about:</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Vieira himself was, that very year, in a cell in Coimbra, being interrogated by the Holy Office on a charge of heresy.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Fermat received this in the way one receives news of an old adversary’s illness. The Society had banned his mathematics; the Society’s most formidable man in the New World had been thrown out of this town by slavers for defending Indians; and now the Inquisition had him. Everyone in the story was being crushed by the same apparatus, from different sides, and the apparatus had not been obliged to choose.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>It is not a party</i>, he thought. <i>I have spent forty years being careful of the Jesuits as though they were a party — as though there were men with opinions who could in principle be argued with. They are not the thing I was afraid of. They were only the nearest edge of it.</i></p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He never once relaxed.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">That was what Marie could not get out of him, and they were still arguing about it years later. The Society was gone; the college stood empty; there was no man within four hundred leagues who had been trained to recognise a banned doctrine or would have known what to do with one.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And every time he sat down under that tree he looked, first, at the road.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“They will come back,” he told her.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“You do not know that.”</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“Marie. They have been thrown out of better places than this and have come back to every one of them.” He said it without heat. “A parlement is a building and a king is a man, and both can be waited out. That is what the Society <i>is</i> — it is the institution that outlasts the men who expel it. In sixty-one this town put them on a ship. It felt, I have no doubt, extremely final to everyone present.” He shrugged. “It will feel less final in thirty years, when the ones who did it are dead and the ones who benefit from it have grandchildren who do not remember why, and a ship arrives with four quiet men on it who are very good at schools.”</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He was right, of course, and did not live to see it, and had not expected to.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">But it was why he never wrote anything down, and it was why the archive he eventually built was made of children.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The children under the tamarind could not read.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">That was the first thing, and he had established it early and without any particular emotion: not one of them could read, in any language, and only two had ever seen a book, and there was no school within four hundred leagues that would have had them.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">They were Le Mer, most of them. Some were not. They ranged from about six to about sixty and behaved, as far as he could ever determine, identically.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He drew in the dirt with a stick.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He had begun with a rope and a stake and the ordinary things a man can show anybody about a circle. He had gone on to the business of a curve and the space under it, because the boy who had asked him about the buffalo had wanted to know how much water a certain bend of the river held, and had not accepted <i>a great deal</i> as an answer, and had been correct not to.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">And one afternoon, having drawn the bend and cut it into strips with the stick, and having watched a child of perhaps nine ask, entirely unprompted, <i>what if you made them thinner</i> — he sat back on his heels in the dirt with his heart going like a much younger man’s.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">Because the next thing was the thing. And there was no Society here. There was no parlement, no bishop with a college, no correspondent who might keep a letter, no drawer, no margin. There was an old man with a stick and thirty people the world had never once written down, none of whom could have testified in any court on earth as to what a doctrine even was.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“Thinner,” he said. “Yes. Now. Suppose I ask you to make them so thin that they have no width at all — and yet there are so many of them that together they still fill the whole bend of the river. Both at once.”</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The nine-year-old looked at the dirt for a while.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“That’s stupid,” she said.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“It is completely stupid,” Fermat agreed, “and it is also correct, and there are men in Rome who would very much prefer that neither of us had said it.”</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">She did not ask who was in Rome. She had never heard of Rome. She asked whether it worked for the <i>other</i> bend as well, the one near the sandbar, and Fermat said that it did, and that this was in fact the entire point and had taken him thirty years to be sure of, and she said that thirty years seemed like a long time for something so stupid.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He walked back that evening past the fort with the French king’s name on it and could not stop smiling, and Marie asked him what had happened, and he found he could not explain it in fewer than a thousand words and gave her four.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“I said it out loud.”</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">She waited.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“The thing about the infinitely small. The one I have never written down anywhere that anyone could find. I said it out loud, in the open, in daylight, at ordinary speaking volume, to thirty people.” He sat down heavily. “And nothing happened, Marie. Nothing at all happened. A child told me it was stupid.”</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“Was it stupid?”</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">“Extremely.” He put his head back. “It is the best thing I have ever done, and the safest place in the world to say it turned out to be a country where nobody can read, and I have been sixty-four years finding it.”</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">He never wrote it down there either. That was the strange part, and he examined it more than once and never entirely liked the answer.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">The habit was forty years deep. A man who has spent his working life making sure the dangerous half of every thought stays in his head does not simply put it on paper because the bishop is four thousand leagues away. And there was a colder reason, which he admitted to himself only late: paper travels. Paper had been the one thing in his entire scheme he could not fully control — a manifest in Lisbon, a name in a book in Belém, a death notice in Toulouse. A written proof in São Luís would be an object, and objects go into holds, and holds go to Europe, and a proof in his hand was a signature.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">So he taught it, and did not record it, and the whole of it — every step, complete, with the gaps he had never filled in for Mersenne or Pascal or anyone alive — went into perhaps forty people who could not write, most of whom did not know that the man teaching them had a surname, and none of whom had ever heard of Toulouse.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;">It was the least secure archive ever devised, and it could not be seized, subpoenaed, burned, indexed, or entered in any list of banned doctrines, because it was not anywhere.</p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>Nothing on the north road</i>, he thought.</p>
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>Note for the margin: in 1632 the Society of Jesus, through its Revisors General under Jacob Bidermann, forbade the teaching of indivisibles in its colleges; in the same year Galileo Galilei was summoned to Rome. He abjured in 1633 and remained under house arrest until his death in 1642. In 1651 the Society placed indivisibles among the doctrines permanently forbidden — four of the listed propositions bearing directly on the infinitely small. The effects were still being felt in Jesuit mathematics a century later.</i></p>
+    <p style="font-size:12.5px;text-align:justify;margin:0 0 8px;"><i>Fermat published almost nothing in his lifetime. Historians have generally attributed this to the temperament of a gifted amateur who preferred correspondence, and there is a real scholarly literature asking why he stayed quiet on infinitesimals in particular. This book proposes the least flattering and most ordinary explanation available: that he was a magistrate in a city that knew how to burn people, and that the safest place for a dangerous idea is a space too small to hold the proof.</i></p>
+<!--PART16:END-->
+
+    <div style="border-top:1px solid #c9b9a0;margin:12px 0 8px;"></div>
+    <p style="font-size:10.5px;color:#3a3a40;font-style:italic;margin:0 0 10px;">Part 16 of 18  ·  Fiction, drawn from the documented world; the ledger below says which is which. Set from its source file, as written (2796 words).</p>
+    <p style="font-size:10.5px;color:#8a2f2f;margin:0 0 10px;border:1px solid #c9b9a0;background:#fdf6e8;padding:7px 9px;">
+    <b>Rights notice.</b> <i>Pierre et Mademoiselle</i> is <b>not</b> covered by this issue&#8217;s
+    CC&nbsp;BY&nbsp;4.0 licence. The serial and the work it belongs to &#8212; a limited series in
+    development &#8212; are <b>&#169; 2026 Pablo Nogueira Grossi / G6 LLC, all rights reserved</b>.
+    No licence to reproduce, adapt, translate or perform it is granted here.</p>
+
+    <div style="border:1px solid #c9b9a0;background:#f7f0e2;padding:10px 12px;">
+      <div style="font-family:Georgia,serif;font-size:10px;color:#b5321f;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Fact &amp; Fiction &#183; the ledger for No. 16</div>
+<!--LEDGER16:BEGIN-->
+      <p style="font-size:11px;margin:0 0 6px;"><b>Documented.</b> In 1632 the Society of Jesus, through its Revisors General under Jacob Bidermann, forbade the teaching of indivisibles in its colleges; in the same year Galileo Galilei was summoned to Rome, abjured in 1633 and remained under house arrest until his death in 1642; in 1651 the Society placed indivisibles among the permanently forbidden doctrines. Fermat published almost nothing in his lifetime. After his death in 1665 his son Cl&#233;ment-Samuel inherited his offices, spent the next five years assembling his papers and in 1670 published the margin note about the space being too small for the proof.</p>
+      <p style="font-size:11px;margin:0 0 6px;"><b>Invented.</b> That Fermat is alive in Maranh&#227;o; that he taught the infinitely small aloud, to people who could not write, and recorded none of it; and everything said and done under the tree.</p>
+      <p style="font-size:11px;margin:0;"><b>Cost.</b> Fermat had been married to Louise de Long for thirty-four years and had five adult children. The fiction requires that he let her become a widow and them orphans on purpose, and never send word. The series does not soften that.</p>
+<!--LEDGER16:END-->
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="nav"><button id="prev">&#8249;&nbsp;Prev</button><span id="pgnums"></span><button id="next">Next&nbsp;&#8250;</button><span class="fol" id="fol"></span><span class="hint">&#8592; &#8594; arrow keys also turn the page</span></div>
+<div class="colophon">
+  &#169; 2026 Pablo Nogueira Grossi &#183; G6 LLC &#183; Newark, NJ 07104, USA &#183; g6llc@proton.me &#183; ORCID 0009-0000-6496-2186<br>
+  Imaginary Origin &#183; The Generative Science Journal &#183; ISSN 3144-6787 (Online), assigned by the U.S. ISSN Center, Library of Congress; an ISSN identifies a serial and is not an endorsement or accreditation &#183; Published by G6 LLC &#183; Vol. &#937; No. 22 &#183; <a href="https://zenodo.org/communities/principia-orthogona">Zenodo: Principia Orthogona</a> &#183; Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <b>except <i>Pierre et Mademoiselle</i> (The Reading Room), all rights reserved</b><br>
+  <a href="vol21.html">&#8592; No. 21</a> &#183; <span style="font-style:italic;color:#3a3a40;">Knowledge as Capital, a Norm the Step Does Not Keep, and Another Lab&#8217;s Claim</span> &#183; No. 22 &#183; <span style="font-style:italic;color:#3a3a40;">The Arithmetic of Contraction, the Ternary Tower, and the Distance to One Half</span> &#183; <a href="vol23.html">No. 23 &#8594;</a> &#183; <span style="font-style:italic;color:#3a3a40;">the full run is listed on</span> <a href="index.html">No. 2</a> &#183; <a href="https://totogt.github.io/AXLE/">&#8592; AXLE home</a>
+</div>
+</div>
+<script>
+(function(){
+  var pgs=Array.prototype.slice.call(document.querySelectorAll('#pgs .pg'));
+  var cur=0,fol=document.getElementById('fol'),prev=document.getElementById('prev'),next=document.getElementById('next');
+  var stage=document.getElementById('pgs');var nums=document.getElementById('pgnums');
+  function top(){window.scrollTo({top:0,behavior:'smooth'});}
+  pgs.forEach(function(p,i){var b=document.createElement('button');b.className='pgnum';b.textContent=i+1;b.setAttribute('aria-label','Go to page '+(i+1));b.addEventListener('click',function(){cur=i;render();top();});nums.appendChild(b);});
+  function sizeStage(){ stage.style.height=''; }
+  function render(){pgs.forEach(function(p,i){p.className='pg '+(i===cur?'is-active':(i<cur?'is-left':'is-right'));});fol.textContent='Page '+(cur+1)+' of '+pgs.length;prev.disabled=(cur===0);next.disabled=(cur===pgs.length-1);Array.prototype.forEach.call(nums.children,function(b,i){b.className='pgnum'+(i===cur?' on':'');});sizeStage();}
+  window.addEventListener('resize',sizeStage);
+  window.addEventListener('load',sizeStage);
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(sizeStage);}
+  next.addEventListener('click',function(){if(cur<pgs.length-1){cur++;render();top();}});
+  prev.addEventListener('click',function(){if(cur>0){cur--;render();top();}});
+  document.querySelectorAll('.jump').forEach(function(b){b.addEventListener('click',function(){cur=+b.getAttribute('data-goto');render();window.scrollTo({top:0,behavior:'smooth'});});});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&cur<pgs.length-1){cur++;render();top();}if(e.key==='ArrowLeft'&&cur>0){cur--;render();top();}});
+  render();
+})();
+</script>
+
+<script src="newsletter.js" data-source="Imaginary Origin No. 22"></script>
+
+          <div id="nl-signup" style="border:1px solid #16161a;padding:11px 13px;margin:14px 0 4px;background:#fbfbf8;">
+            <div style="font-size:9.5px;letter-spacing:.10em;text-transform:uppercase;color:#3a3a40;margin-bottom:6px;">The Newsletter &#183; Opt-in</div>
+            <p style="font-size:11.5px;margin:0 0 8px;">Each issue, when it goes out. No list bought, harvested, or lifted from a conference roster. Unsubscribe by replying with the word <em>stop</em>.</p>
+            <form id="nl-form" style="display:flex;gap:5px;flex-wrap:wrap;">
+              <input type="email" id="nl-email" name="email" required autocomplete="email" placeholder="you@university.edu"
+                style="flex:1;min-width:170px;border:1px solid #16161a;padding:6px 7px;font-size:12px;font-family:inherit;background:#fff;">
+              <input type="text" id="nl-hp" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+              <button type="submit" id="nl-btn"
+                style="border:1px solid #16161a;background:#16161a;color:#fff;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;cursor:pointer;font-family:inherit;">Subscribe</button>
+            </form>
+            <div id="nl-msg" style="font-size:11px;color:#3a3a40;margin-top:7px;min-height:1em;"></div>
+          </div>
+
+<div style="max-width:47rem;margin:2rem auto 0;padding:1rem 1.2rem;border-top:1px solid #d9d3c4;font-family:'Courier New',monospace;font-size:11px;line-height:2;color:#3a3a40;">
+  <div style="letter-spacing:.14em;text-transform:uppercase;color:#8a7a3c;margin-bottom:.5rem;">Filed since No. 10 &#183; 26 September 2026</div>
+  <a href="https://totogt.github.io/geometry/book7/ch-euler.html">Book 7 &#183; Euler</a> &#8212; F&#8722;E+V on nine solids and three surfaces; &#967; by two routes on six spaces; why &#967; separates none of three Conley indices; the index of this desk&#8217;s own field, +1 at every radius, and non-vanishing on both invariant circles. 26 checks.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-conley.html">Book 7 &#183; Conley</a> &#8212; no compact isolating neighbourhood contains any of &#915;; a rescaling moves the multiplier sixty orders of magnitude and leaves the index fixed. Candidate closed. Block&nbsp;[8] compares the published normal form against the section-3b system: identical through first order, &#380;&#775; = &#969; on &#915; in both.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-smale.html">Book 7 &#183; Smale</a> &#8212; entropy exactly zero for the whole closure family, because dP/dr&#8320; is an exponential of an integral for every f.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-gelfand.html">Book 7 &#183; Gelfand</a> &#8212; dim C*(K,S) = <i>n</i>&#183;<i>p</i>, (M<sub>p</sub>)<sup>&#8853;n/p</sup>, over all 248 masks for <i>n</i> = 3&#8230;7, no violation.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-feigin.html">Book 7 &#183; Feigin</a> &#8212; H&#178;(Witt) = 1 computed; the &#8722;m forced by the M&#246;bius sl&#8322;; dual Coxeter numbers for fifteen types from Cartan matrices alone.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-newton.html">Book 7 &#183; Newton</a> &#8212; a definition names a quantity and fixes its measure; e<sup>&#8722;4&#960;</sup> is an accelerative measure and an index is an absolute one.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-whitehead-russell.html">Book 7 &#183; Whitehead and Russell</a> &#8212; sixteen of sixteen binary truth functions from the stroke; Nicod&#8217;s single primitive proposition a tautology on all 32 rows.<br>
+  <a href="https://totogt.github.io/geometry/book6/ch-the-present-king-of-france.html">Book 6 &#183; Nine Pages, No Proofs</a> &#8212; Hardy, Ramanujan and the citation whose address will not resolve; the wide-scope rule for writing a retraction.<br>
+  <a href="https://totogt.github.io/geometry/book13/ch-types-the-range-of-a-variable.html">Book 13 &#183; The Range of a Variable</a> &#8212; a type is a range, and a vicious circle is a range containing the quantifier; 57 scripts audited.<br>
+  <code>docs/rh-criteria-check.py</code> &#8212; pre-registered tests of the Lagarias and Robin inequalities, zeros on the line to height 300, and Re(&#958;&#8242;/&#958;) near the zeros; four controls, all fired. Standard library, numpy and mpmath.<br>
+  <code>tools/corpus_count.py</code> &#183; <code>tools/self_reference.py</code> &#8212; entity-aware counting, and the vicious-circle test. Both standard library only.<br>
+  <a href="https://totogt.github.io/geometry/prelude.html">Book 3 &#183; <i>The Mini-Beast</i></a> &#8212; released 26 September 2026: version 1 PDF, <a href="https://doi.org/10.5281/zenodo.22947908">10.5281/zenodo.22947908</a>; version 2 reviewed pre-release on the web, release spring 2027.<br>
+  <a href="https://totogt.github.io/geometry/g-series.html">Book 3 &#183; The g-series</a> &#8212; one canonical page: teaching labels g&#8304;, g&#178;, g&#8310;, g&#179;&#179;, g&#8310;&#8308; and levels numbered apart; the fold proved (FoldHysteresis, FoldScaling); two older axioms refuted (GSeries).<br>
+  <a href="https://totogt.github.io/geometry/chPsi-latent-capacity.html">Book 3 &#183; &#936; &#183; Latent Capacity</a> &#8212; acquired savant syndrome, neurons in a dish, the fly connectome, computronium; a status on every claim.<br>
+  Book 3 &#183; gate files this week &#8212; GSeries, FoldHysteresis, CommitmentThreshold, TubulinChecks, SubcriticalApproach, OcioChecks, EntropyChecks, FoldScaling, ScaleChecks, PolylamininChecks, CollatzChecks, EpilogueChecks, OvertureChecks. Lean&nbsp;4.32, no <code>sorry</code>, standard axioms only.<br>
+  <a href="https://totogt.github.io/geometry/book24/ch10-duality.html">Book 24 &#183; Chapter 10, Duality</a> &#8212; dual space, annihilators, quadrature, congruence, tensor products; verifier all pass; <code>Duality.lean</code> written, <b>not yet compiled</b>. Added with No.&#8202;17.<br>
+  <a href="https://totogt.github.io/geometry/book7/ch-piketty.html">Book 7 &#183; Piketty</a> &#8212; the two laws set against the book with printed pages; the verifier reported 21 PASS on the author&#8217;s Mac and reports SKIP, not PASS, where the book is absent. Added with No.&#8202;18.<br>
+  <a href="https://totogt.github.io/geometry/book26/ch19-a-toy-for-cycles-with-several-stable-states.html">Book 26 &#183; Chapter 19</a> &#8212; a toy for series with several stable states, the test&#8217;s power at about 250 points (0.17 at about 0.2 flips); verifier 0 FAIL. <a href="https://github.com/TOTOGT/geometry/blob/main/Ch19MultistabilityAlgebra.lean"><code>Ch19MultistabilityAlgebra.lean</code></a>: symmetric-case algebra, compiled on the author&#8217;s Mac, standard axioms only; first hosted build not yet seen. Added with No.&#8202;18.<br>
+  <a href="https://totogt.github.io/geometry/book14/ch05-the-machines-that-read-us.html">Book 14 &#183; Chapter 5</a> &#8212; gold sets and blind sheets for the cross-link and subject-tag tools; a labeller who is not Claude is still wanted. Added with No.&#8202;18.
+  <br><a href="https://totogt.github.io/geometry/research/index.html">Research portal</a> &#8212; Revision 3, the nodal note, the orthogenesis note and the formalization targets, each with a status on every claim; none formally verified. Added with No.&#8202;19.<br>
+  <a href="https://totogt.github.io/geometry/book31/index.html">Book XXXI</a> &#8212; Computational Jurisprudence: plan, ontology design and the admissible-versus-accessible definition; no result. Added with No.&#8202;19. <br>
+  <a href="https://github.com/TOTOGT/geometry">catgt/lean/DNLSNorm.lean and DNLSStepNorm.lean</a> &#8212; norm conserved along solutions of the continuous DNLS chain (conditional on a solution existing), and the exact norm law for the explicit Euler step. Compiled in CI, runs recorded 28 November. Added with No.&#8202;20.
+<br>
+  <a href="https://github.com/TOTOGT/Collatz-Spectral-Geometry">Collatz-Spectral-Geometry</a> &#8212; the stationary law on the ternary tower, the window on <i>M</i><sub>a</sub>, the product rule and the rate limit &#955; &#8712; [&#189;, 11/21], compiled in CI (runs 44 and 47); the failed probes of run 50518796651 kept as a history record. Added with No.&#8202;22.<br>
+</div>
+</body>
+</html>
